@@ -46,12 +46,12 @@ const all = node => !node || typeof node !== 'object' ? [] : Array.isArray(node)
 const text = node => typeof node === 'string' || typeof node === 'number' ? String(node) : Array.isArray(node) ? node.map(text).join('') : text(node?.props?.children || '');
 let tree = render();
 const find = (type,predicate=()=>true) => all(tree).find(x=>x.type===type && predicate(x));
-assert(text(find('button')).includes('Shop the Black Friday Sale'));
+assert(text(find('button')).includes('Shop the Cyber Monday Sale'));
 const quote=load(path.resolve('app/components/BlackFridayPrice.tsx')).default();
 assert(text(quote).includes('$36.99'));
 assert(text(quote).includes('$20'));
 assert(text(quote).includes('Save $16.99'));
-assert(text(tree).includes('Black Friday Sale'));
+assert(text(tree).includes('Cyber Monday Sale'));
 assert(text(tree).includes('Sale ends Monday, November 30'));
 assert(text(tree).includes('Free standard U.S. shipping'));
 assert.equal(all(tree).filter(x=>x.type==='input').length,0);

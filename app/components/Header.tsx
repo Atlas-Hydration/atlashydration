@@ -23,9 +23,9 @@ interface Announcement {
 
 const ANNOUNCEMENTS: Announcement[] = [
   {
-    lead: "Black Friday Sale",
+    lead: "Cyber Monday Sale",
     detail: `1 Strawberry Lemonade pouch for $${BLACK_FRIDAY.price} · free standard U.S. shipping`,
-    short: `Black Friday: $${BLACK_FRIDAY.price} · Free shipping`,
+    short: `Cyber Monday: $${BLACK_FRIDAY.price} · Free shipping`,
     href: "/#closeout-bundles",
   },
   {
@@ -36,7 +36,7 @@ const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     lead: "Unlock 10% off",
-    detail: "your first eligible order when you join the Atlas list · Black Friday offer excluded",
+    detail: "your first eligible order when you join the Atlas list · Cyber Monday offer excluded",
     short: "Unlock 10% off your first eligible order",
     signup: true,
   },

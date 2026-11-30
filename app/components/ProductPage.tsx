@@ -158,7 +158,7 @@ export default function ProductPage({ config }: { config: ProductPageConfig }) {
             <ProductGallery images={config.images} />
 
             <div className="product-hero__info">
-              <p className="product-hero__eyebrow">{isSale ? "Black Friday Sale" : "Daily performance hydration"}</p>
+              <p className="product-hero__eyebrow">{isSale ? "Cyber Monday Sale" : "Daily performance hydration"}</p>
               <h1 className="product-hero__title">Atlas {config.flavorName} Electrolytes</h1>
               <div className="product-hero__stars">
                 <span className="junip-product-summary" data-product-id={config.junipProductId} />

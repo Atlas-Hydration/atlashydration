@@ -12,7 +12,7 @@ const items = [
   `${FORMULA.magnesiumMg}mg magnesium`,
   "L-Glutamine + L-Alanine",
   "Sweetened with stevia + allulose",
-  "Free standard U.S. shipping on the Black Friday offer",
+  "Free standard U.S. shipping on the Cyber Monday offer",
   "Made in USA",
   "Third-party tested",
   "Non-GMO",

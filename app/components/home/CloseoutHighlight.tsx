@@ -38,8 +38,8 @@ export default function CloseoutHighlight() {
     <section id="closeout-bundles" className={styles.section} aria-labelledby="closeout-title">
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}><span aria-hidden="true" />Black Friday Sale</p>
-          <h2 id="closeout-title" className={styles.title}>Black Friday.<br /><span>Big on hydration.</span></h2>
+          <p className={styles.eyebrow}><span aria-hidden="true" />Cyber Monday Sale</p>
+          <h2 id="closeout-title" className={styles.title}>Cyber Monday.<br /><span>Big on hydration.</span></h2>
           <p className={styles.end}>{BLACK_FRIDAY.endLabel}</p>
         </div>
         <div className={styles.order}>
@@ -58,7 +58,7 @@ export default function CloseoutHighlight() {
             {BLACK_FRIDAY.shipping}
           </p>
           <button type="button" className={styles.buy} onClick={checkout} disabled={opening}>
-            <span>{opening ? "Opening secure checkout…" : "Shop the Black Friday Sale"}</span>
+            <span>{opening ? "Opening secure checkout…" : "Shop the Cyber Monday Sale"}</span>
             {!opening && <span aria-hidden="true">→</span>}
           </button>
           {error && <p role="alert" className={styles.error}>{error}</p>}

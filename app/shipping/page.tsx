@@ -84,7 +84,7 @@ export default function Shipping() {
 
           <h2>Shipping Rates</h2>
           <p>
-            The $20 Black Friday Strawberry Lemonade pouch includes free
+            The $20 Cyber Monday Strawberry Lemonade pouch includes free
             standard U.S. shipping when purchased through the sale checkout.
             Express shipping costs extra.
           </p>

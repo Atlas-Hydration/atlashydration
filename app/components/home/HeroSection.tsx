@@ -33,7 +33,7 @@ export default function HeroSection() {
         <h1 className="hero__title">Daily performance hydration.</h1>
         <p className="hero__stat">1,769&nbsp;mg electrolytes. Zero sugar. 25 calories.</p>
         <a href="#closeout-bundles" className="btn btn--hero">
-          Black Friday: Strawberry Lemonade · ${BLACK_FRIDAY.price}
+          Cyber Monday: Strawberry Lemonade · ${BLACK_FRIDAY.price}
         </a>
         <ul className="hero__trust" aria-label="Atlas at a glance">
           <li>Made in USA</li>
