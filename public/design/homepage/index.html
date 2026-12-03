@@ -7,7 +7,7 @@
 <title>Atlas Grapefruit — Homepage concepts (internal)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--img:url("../../images/products/grapefruit/atlas-grapefruit-cover.jpg")}
@@ -51,12 +51,15 @@ body{font-family:Inter,system-ui,sans-serif;background:#cfcdc8;color:#1b1a18;-we
 .hero{position:relative;overflow:hidden}
 .hero .bar{position:relative;z-index:2}
 .hero .bar .wm{position:absolute;left:50%;transform:translateX(-50%)}
-.hero__txt{position:relative;z-index:2;padding:36px 24px 0}
-.hero h1{font-size:50px;line-height:1;letter-spacing:-.015em;margin-top:14px}
-.hero h1 em{color:var(--coral);font-style:italic;font-weight:500}
-.hero__img{position:relative;z-index:1;margin-top:32px}
+.hero__txt{position:relative;z-index:2;padding:44px 24px 0}
+.hero__meta{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.hero__meta span:last-child{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.hero h1{font-weight:400;font-size:70px;line-height:1;letter-spacing:-.04em;margin:28px 0 0 -3px}
+.hero h1 i{font-style:normal;color:var(--coral)}
+.hero__img{position:relative;z-index:1;margin-top:36px}
 .hero__img img{display:block;width:100%;height:auto}
-.hero__cta{position:relative;z-index:2;padding:24px 24px 0}
+.hero__cta{position:relative;z-index:2;padding:20px 24px 0}
+.hero__line{font-family:"Playfair Display",serif;font-style:italic;font-size:17px;line-height:1.4;margin-bottom:22px}
 .hero__cta small{display:block;margin-top:14px;font-size:12px;color:var(--mute);text-align:center;letter-spacing:.04em}
 /* dark: flat, hard-edged light plane (no gradient) + plate-lit photo */
 .dark .hero__slab{position:absolute;inset:0;background:#1b1917;clip-path:polygon(46% 0,100% 0,100% 100%,8% 100%);z-index:0}
@@ -101,10 +104,12 @@ body{font-family:Inter,system-ui,sans-serif;background:#cfcdc8;color:#1b1a18;-we
 .dh .bar{height:80px;padding:0 64px;position:relative;z-index:3}
 .dh .bar .wm{position:absolute;left:50%;transform:translateX(-50%);height:28px}
 .dh .ico{width:26px;height:26px}
-.dh__txt{position:absolute;left:96px;top:190px;z-index:3;width:600px}
-.dh__txt h1{font-size:104px;line-height:.96;letter-spacing:-.02em;margin-top:22px}
-.dh__txt h1 em{color:var(--coral);font-style:italic;font-weight:500}
-.dh__txt .btn{width:280px;margin-top:56px}
+.dh__txt{position:absolute;left:96px;top:176px;z-index:3;width:640px}
+.dh__txt h1{font-weight:400;font-size:128px;line-height:1;letter-spacing:-.045em;margin:26px 0 0 -6px;white-space:nowrap}
+.dh__txt h1 i{font-style:normal;color:var(--coral)}
+.dh__txt .eyebrow{padding-bottom:16px;border-bottom:1px solid var(--rule);width:560px}
+.dh__line{font-family:"Playfair Display",serif;font-style:italic;font-size:22px;margin-top:28px}
+.dh__txt .btn{width:280px;margin-top:44px}
 .dh__txt small{display:block;margin-top:16px;font-size:13px;color:var(--mute);letter-spacing:.04em;width:280px;text-align:center}
 .dh__img{position:absolute;right:0;bottom:0;width:720px;height:720px;z-index:1}
 .dh__img img{width:100%;height:100%;display:block}
@@ -134,11 +139,11 @@ function mobile(dark){
       ${dark?'<div class="hero__slab"></div>':''}
       <div class="bar">${menu}<img class="wm" src="${LOGO}" alt="Atlas">${bag}</div>
       <div class="hero__txt">
-        <div class="eyebrow">New flavor</div>
-        <h1 class="serif">Meet Atlas<br><em>Grapefruit</em></h1>
+        <div class="hero__meta"><span class="eyebrow">New flavor</span><span>Daily Hydration</span></div>
+        <h1 class="serif">Grapefruit<i>.</i></h1>
       </div>
       <div class="hero__img"><img src="${IMG}" alt="Atlas Daily Hydration Grapefruit Zest pouch with a single stick pack"></div>
-      <div class="hero__cta"><a class="btn" href="#">Shop Grapefruit</a><small>16 stick packs · $31.99</small></div>
+      <div class="hero__cta"><p class="hero__line">Electrolytes with vitamins. Zero sugar.</p><a class="btn" href="#">Shop Grapefruit</a><small>16 stick packs · $31.99</small></div>
     </section>
 
     <section class="sec" style="padding-bottom:0">
@@ -181,7 +186,8 @@ function desktop(dark){
     <div class="bar">${menu}<img class="wm" src="${LOGO}" alt="Atlas">${bag}</div>
     <div class="dh__txt">
       <div class="eyebrow">New flavor</div>
-      <h1 class="serif">Meet Atlas<br><em>Grapefruit</em></h1>
+      <h1 class="serif">Grapefruit<i>.</i></h1>
+      <p class="dh__line">Electrolytes with vitamins. Zero sugar.</p>
       <a class="btn" href="#">Shop Grapefruit</a>
       <small>16 stick packs · $31.99</small>
     </div>
