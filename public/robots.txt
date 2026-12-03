@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /design/
 
 # Explicitly allow AI crawlers for GEO (Generative Engine Optimization)
 User-agent: GPTBot

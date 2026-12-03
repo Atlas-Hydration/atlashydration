@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Atlas Grapefruit — Homepage concepts (internal)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--img:url("../../images/products/grapefruit/atlas-grapefruit-cover.jpg")}
+body{font-family:Inter,system-ui,sans-serif;background:#cfcdc8;color:#1b1a18;-webkit-font-smoothing:antialiased}
+
+/* ───────── presentation chrome (not part of the design) ───────── */
+.sheet{max-width:1000px;margin:0 auto;padding:56px 24px 96px}
+.sheet>h1{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sheet .lede{font-size:14px;line-height:1.6;max-width:640px;margin-top:12px;color:#4a4742}
+.sheet .flag{margin-top:20px;padding:14px 16px;border:1px solid #1b1a18;font-size:12.5px;line-height:1.6;max-width:640px}
+.dir{margin-top:72px}
+.dir>h2{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid #1b1a18}
+.dir>p{font-size:13px;line-height:1.6;color:#4a4742;margin:12px 0 28px;max-width:640px}
+.lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4a4742;margin:0 0 10px}
+.desk-wrap{margin-top:48px}
+.desk{width:864px;max-width:100%;overflow:hidden}
+.desk-scale{width:1440px;height:800px;transform:scale(.6);transform-origin:0 0}
+.desk-box{width:864px;height:480px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.phones{display:flex;gap:84px;flex-wrap:wrap;align-items:flex-start}
+.phone{width:390px;box-shadow:0 0 0 1px rgba(0,0,0,.25);overflow:hidden}
+.internal{margin-top:20px;width:390px;border:1px dashed #1b1a18;padding:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;line-height:1.6}
+.internal b{display:block;font:500 28px/1.1 "Playfair Display",serif;letter-spacing:0;text-transform:none;margin:10px 0}
+.internal span{text-transform:none;letter-spacing:0;font-size:12px;display:block}
+
+/* ───────── design system, shared ───────── */
+.s{--ink:#141210;--paper:#f3eee7;--rule:rgba(20,18,16,.18);--mute:rgba(20,18,16,.62);--coral:#c4503f;
+   background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.s.dark{--ink:#efe8de;--paper:#0c0b0a;--rule:rgba(239,232,222,.2);--mute:rgba(239,232,222,.62);--coral:#ef7f6c}
+.s .serif{font-family:"Playfair Display",Georgia,serif;font-weight:500}
+.s .eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--coral)}
+.s .num{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.s .wm{display:block;height:22px;width:auto}
+.s:not(.dark) .wm{filter:brightness(0)}
+.s .btn{display:flex;align-items:center;justify-content:center;height:54px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--paper)}
+.s.dark .btn{background:var(--coral);color:#0c0b0a}
+.s .bar{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 24px}
+.s .ico{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.4}
+.s .crop{background-image:var(--img);background-repeat:no-repeat}
+
+/* hero (mobile) */
+.hero{position:relative;overflow:hidden}
+.hero .bar{position:relative;z-index:2}
+.hero .bar .wm{position:absolute;left:50%;transform:translateX(-50%)}
+.hero__txt{position:relative;z-index:2;padding:36px 24px 0}
+.hero h1{font-size:50px;line-height:1;letter-spacing:-.015em;margin-top:14px}
+.hero h1 em{color:var(--coral);font-style:italic;font-weight:500}
+.hero__img{position:relative;z-index:1;margin-top:32px}
+.hero__img img{display:block;width:100%;height:auto}
+.hero__cta{position:relative;z-index:2;padding:24px 24px 0}
+.hero__cta small{display:block;margin-top:14px;font-size:12px;color:var(--mute);text-align:center;letter-spacing:.04em}
+/* dark: flat, hard-edged light plane (no gradient) + plate-lit photo */
+.dark .hero__slab{position:absolute;inset:0;background:#1b1917;clip-path:polygon(46% 0,100% 0,100% 100%,8% 100%);z-index:0}
+.dark .hero__img{margin-left:44px}
+
+/* sections */
+.sec{padding:80px 24px 0}
+.sec h2{font-size:34px;line-height:1.08;letter-spacing:-.01em;margin-top:14px}
+.sec p.body{font-size:16px;line-height:1.65;color:var(--mute);margin-top:18px;max-width:320px}
+.strip{margin-top:44px}
+.strip .crop{width:390px;height:220px;background-size:804px 804px;background-position:-161px -418px}
+.cap{display:flex;justify-content:space-between;padding:12px 24px 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+
+.mix{margin-top:80px}
+.ph{position:relative;height:488px;background:#d9d2c7;color:#4a4742;display:flex;align-items:flex-end;padding:20px 24px}
+.dark .ph{background:#1c1a18;color:#a8a097}
+.ph::before,.ph::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;opacity:.25;transform-origin:center}
+.ph::before{transform:rotate(51deg)}
+.ph::after{transform:rotate(-51deg)}
+.ph span{position:relative;z-index:1;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:inherit;padding:4px 8px 4px 0}
+.mixcap{padding:20px 24px 0;display:flex;gap:16px}
+.mixcap .num{padding-top:4px}
+.mixcap p{font-size:15px;line-height:1.55}
+
+.ing{display:flex;gap:28px;margin-top:40px;align-items:flex-start}
+.ing .crop{flex:none;width:126px;height:270px;background-size:1020px 1020px;background-position:-741px -345px;margin-left:0}
+.rows{flex:1;border-top:1px solid var(--rule)}
+.rows div{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.rows div b{font-weight:500;font-size:20px;letter-spacing:-.01em}
+.rows div b i{font-style:normal;font-size:12px;color:var(--mute);margin-left:2px}
+.link{display:inline-block;margin-top:28px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.link.ph-link{border-bottom-style:dashed}
+.note{font-size:12px;color:var(--mute);margin-top:12px;line-height:1.5}
+
+.also{margin-top:88px;padding:0 24px;border-top:1px solid var(--rule)}
+.also a{display:flex;justify-content:space-between;align-items:center;padding:28px 0;color:var(--ink);text-decoration:none}
+.also .serif{font-size:24px}
+.foot{padding:32px 24px 40px;border-top:1px solid var(--rule);font-size:12px;color:var(--mute);display:flex;justify-content:space-between;letter-spacing:.04em}
+
+/* desktop hero */
+.dh{position:relative;width:1440px;height:800px;overflow:hidden}
+.dh .bar{height:80px;padding:0 64px;position:relative;z-index:3}
+.dh .bar .wm{position:absolute;left:50%;transform:translateX(-50%);height:28px}
+.dh .ico{width:26px;height:26px}
+.dh__txt{position:absolute;left:96px;top:190px;z-index:3;width:600px}
+.dh__txt h1{font-size:104px;line-height:.96;letter-spacing:-.02em;margin-top:22px}
+.dh__txt h1 em{color:var(--coral);font-style:italic;font-weight:500}
+.dh__txt .btn{width:280px;margin-top:56px}
+.dh__txt small{display:block;margin-top:16px;font-size:13px;color:var(--mute);letter-spacing:.04em;width:280px;text-align:center}
+.dh__img{position:absolute;right:0;bottom:0;width:720px;height:720px;z-index:1}
+.dh__img img{width:100%;height:100%;display:block}
+.dark .dh__slab{position:absolute;inset:0;background:#1b1917;clip-path:polygon(34% 0,100% 0,100% 100%,0 100%);z-index:0}
+.dark .dh__img{right:96px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Atlas Grapefruit · Homepage concepts · Section 1 of 3</h1>
+  <p class="lede">Two directions, each shown as the full 390px mobile homepage plus a desktop hero. Both use the unaltered supplied pouch + stick photo (no redraw, no retouch, no render) and the existing Atlas wordmark file. Internal review only — unlinked, noindex.</p>
+  <div class="flag"><b>Needs from you:</b> a real mix shot (placeholder in both frames), the back label (for “Read the full label”), and a higher-resolution original of the pouch/stick photo — the stick crop is enlarged from the 1020px file. Copy is draft; “No Natural Flavors” appears only in the internal-concept boxes, never in the launch frames. Note the pouch itself prints “NO NATURAL FLAVORS”, so the claim needs clearing before this photo is used publicly either way.</div>
+
+  <div id="root"></div>
+</div>
+
+<script>
+const LOGO='../../logo.svg';
+const IMG='../../images/products/grapefruit/atlas-grapefruit-cover.jpg';
+const menu='<svg class="ico" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>';
+const bag='<svg class="ico" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+
+function mobile(dark){
+  return `
+  <div class="phone"><div class="s ${dark?'dark':''}">
+    <section class="hero">
+      ${dark?'<div class="hero__slab"></div>':''}
+      <div class="bar">${menu}<img class="wm" src="${LOGO}" alt="Atlas">${bag}</div>
+      <div class="hero__txt">
+        <div class="eyebrow">New flavor</div>
+        <h1 class="serif">Meet Atlas<br><em>Grapefruit</em></h1>
+      </div>
+      <div class="hero__img"><img src="${IMG}" alt="Atlas Daily Hydration Grapefruit Zest pouch with a single stick pack"></div>
+      <div class="hero__cta"><a class="btn" href="#">Shop Grapefruit</a><small>16 stick packs · $31.99</small></div>
+    </section>
+
+    <section class="sec" style="padding-bottom:0">
+      <div class="num">01 — Flavor</div>
+      <h2 class="serif">Grapefruit Zest.</h2>
+      <p class="body">Tart, clean citrus with zero sugar. Built for a daily glass, not a once-in-a-while treat.</p>
+    </section>
+    <div class="strip"><div class="crop" role="img" aria-label="Close crop of the pouch front, Daily Hydration, Grapefruit Zest"></div>
+      <div class="cap"><span>Daily Hydration</span><span>Grapefruit Zest</span></div></div>
+
+    <section class="mix"><div class="ph"><span>Placeholder · real mix shot needed</span></div>
+      <div class="mixcap"><span class="num">02</span><p>One stick, 12–16 oz of cold water. Shake or stir.</p></div></section>
+
+    <section class="sec">
+      <div class="num">03 — Ingredients</div>
+      <h2 class="serif">See exactly<br>what’s in it.</h2>
+      <div class="ing">
+        <div class="crop" role="img" aria-label="Grapefruit stick pack"></div>
+        <div class="rows">
+          <div>Potassium<b>500<i>mg</i></b></div>
+          <div>Magnesium<b>200<i>mg</i></b></div>
+          <div>Sodium<b>600<i>mg</i></b></div>
+          <div>B-vitamins<b>100%<i>+</i></b></div>
+          <div>Sugar<b>0<i>g</i></b></div>
+        </div>
+      </div>
+      <p class="note">Per stick, from the pouch label.</p>
+      <a class="link ph-link" href="#">Read the full label</a>
+      <p class="note">Placeholder link until the back label photo is supplied.</p>
+    </section>
+
+    <section class="also"><a href="#"><span class="serif">Also: Strawberry Lemonade</span><svg class="ico" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></section>
+    <footer class="foot"><span>© Atlas Hydration</span><span>Shipping · Privacy</span></footer>
+  </div></div>`;
+}
+
+function desktop(dark){
+  return `<div class="desk-box"><div class="desk-scale"><div class="s ${dark?'dark':''} dh">
+    ${dark?'<div class="dh__slab"></div>':''}
+    <div class="bar">${menu}<img class="wm" src="${LOGO}" alt="Atlas">${bag}</div>
+    <div class="dh__txt">
+      <div class="eyebrow">New flavor</div>
+      <h1 class="serif">Meet Atlas<br><em>Grapefruit</em></h1>
+      <a class="btn" href="#">Shop Grapefruit</a>
+      <small>16 stick packs · $31.99</small>
+    </div>
+    <div class="dh__img"><img src="${IMG}" alt="Atlas Grapefruit Zest pouch and stick pack"></div>
+  </div></div></div>`;
+}
+
+function internal(dark){
+  return `<div class="internal">Internal concept only — not for launch
+    <b>No Natural Flavors.</b>
+    <span>Launch-safe headline in the frame: “See exactly what’s in it.” Swap only after the final label and claim are cleared.</span></div>`;
+}
+
+const dirs=[
+ {dark:false,name:'Direction A — Daylight',txt:'Warm, bright and editorial. Paper-cream ground matched to the photograph, near-black type, one grapefruit-coral accent taken from the stick. Serif headline, hairline rules, no cards.'},
+ {dark:true,name:'Direction B — Side light',txt:'Dark ground with a flat, hard-edged light plane cutting behind the product so the unaltered photo reads as a lit plate. Coral is reserved for the button and eyebrow. True raking-light photography would need a new shoot; this uses only the supplied image.'}
+];
+document.getElementById('root').innerHTML=dirs.map(d=>`
+ <section class="dir">
+  <h2>${d.name}</h2><p>${d.txt}</p>
+  <div class="phones"><div><p class="lab">Mobile · 390px · full homepage</p>${mobile(d.dark)}${internal(d.dark)}</div></div>
+  <div class="desk-wrap"><p class="lab">Desktop hero · 1440 × 800</p><div class="desk">${desktop(d.dark)}</div></div>
+ </section>`).join('');
+</script>
+</body>
+</html>
