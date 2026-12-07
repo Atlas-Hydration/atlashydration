@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./SubscriptionOffer.module.css";
 import StarterOffer from "./StarterOffer";
 import { STARTER_OFFER_LIVE } from "@/app/data/starterOffer";
 import { useCallback } from "react";
@@ -79,12 +80,11 @@ export default function PurchaseOptions({
 
   return (
     <div className="po">
-      <div className="po__list" role="radiogroup" aria-label="Choose how to buy">
+      <div className="po__list" role="group" aria-label="Choose how to buy">
         {STARTER_OFFER_LIVE && slug === "strawberry-lemonade" && <StarterOffer selected={purchaseType === "starter"} onSelect={() => { onPurchaseTypeChange("starter"); onQtyChange(1); onCustomQtyOpenChange(false); }} />}
         <button
           type="button"
-          role="radio"
-          aria-checked={tryActive}
+          aria-pressed={tryActive}
           className={`po-option${tryActive ? " po-option--active" : ""}`}
           onClick={chooseTry}
         >
@@ -100,64 +100,46 @@ export default function PurchaseOptions({
           <span className="po-option__price">{money(singlePrice)}</span>
         </button>
 
-        <button
-          type="button"
-          role="radio"
-          aria-checked={isSubscribing}
-          disabled={slug === "grapefruit"}
-          className={`po-option${isSubscribing ? " po-option--active" : ""}`}
-          onClick={chooseSubscribe}
-        >
-          <span className="po-option__radio" aria-hidden="true" />
-          <span className="po-option__body">
-            <span className="po-option__step">Subscribe</span>
-            <span className="po-option__title">Subscribe &amp; Save 20%</span>
-            <span className="po-option__sub">{slug === "grapefruit" ? "Not available for this flavor yet" : <>{money(subscribePrice)} per pouch · <strong className="po-option__ship">free shipping</strong></>}</span>
-          </span>
-          <span className="po-option__price">
-            {money(subscribePrice)}
-            <span className="po-option__was">{money(singlePrice)}</span>
-          </span>
-        </button>
-      </div>
-
-      {purchaseType === "starter" ? null : isSubscribing ? (
-        <div className="po__detail">
-          <div className="purchase-option__perks">
-            <div className="purchase-option__perk"><CheckSvg /><span>20% off every order, plus free shipping</span></div>
-            <div className="purchase-option__perk"><CheckSvg /><span>Skip, pause, or cancel anytime</span></div>
-          </div>
-          <div className="frequency-selector">
-            {[2, 4, 6].map((weeks) => (
-              <button
-                key={weeks}
-                type="button"
-                className={`frequency-selector__btn${frequency === weeks ? " active" : ""}`}
-                onClick={() => onFrequencyChange(weeks)}
-              >
-                Every {weeks} weeks
-              </button>
-            ))}
+        <div className={`${styles.card} ${isSubscribing ? styles.selected : ""}`}>
+          <button type="button" aria-pressed={isSubscribing} className={styles.choice} onClick={chooseSubscribe}>
+            <span className="po-option__radio" aria-hidden="true" />
+            <span className={styles.copy}>
+              <span className={styles.saving}>Save {money(singlePrice - subscribePrice)} per pouch</span>
+              <strong>Subscribe &amp; Save 20%</strong>
+              <span className={styles.ship}>Free U.S. shipping</span>
+            </span>
+            <span className={styles.prices}>
+              <strong>{money(subscribePrice)}</strong>
+              <del>{money(singlePrice)}</del>
+            </span>
+          </button>
+          <div className={styles.delivery}>
+            <span className={styles.frequencyLabel}>Deliver every</span>
+            <div className={styles.frequency} role="group" aria-label="Delivery frequency">
+              {[2,4,6].map((weeks) => (
+                <button key={weeks} type="button" aria-pressed={isSubscribing && frequency === weeks}
+                  onClick={() => { chooseSubscribe(); onFrequencyChange(weeks); }}>{weeks} weeks</button>
+              ))}
+            </div>
+            {isSubscribing && <span className={styles.terms}>20% off every pouch. Skip, pause, or cancel anytime.</span>}
           </div>
         </div>
-      ) : (
+      </div>
+
+      {purchaseType === "starter" || isSubscribing ? null : (
         <div className="po__detail">
           <div className="purchase-option__perks">
             <div className="purchase-option__perk">
               <CheckSvg />
-              <span>
-                {oneTimeTotal >= FREE_SHIPPING_THRESHOLD
-                  ? "Free shipping included"
-                  : `Free standard shipping on eligible orders $50+`}
-              </span>
+              <span>{oneTimeTotal >= FREE_SHIPPING_THRESHOLD ? "Free shipping included" : "Free shipping on orders $50+"}</span>
             </div>
           </div>
         </div>
       )}
 
       {purchaseType === "onetime" && multiDiscount > 0 && (
-        <p className="qty-select__hint">
-          {money(MULTI_POUCH_DISCOUNT_PER_POUCH)} off every pouch when you buy 2 or more. You save {money(multiDiscount)}.
+        <p className={`qty-select__hint ${styles.multiSave}`}>
+          Save {money(multiDiscount)}. {money(MULTI_POUCH_DISCOUNT_PER_POUCH)} off each pouch when you buy 2 or more.
         </p>
       )}
 

@@ -10,7 +10,7 @@ const images = [
   { src: "/images/products/grapefruit/atlas-grapefruit-limestone-customer.jpg", alt: "Atlas Grapefruit pouch and stick pack on limestone" },
     { src: "/images/products/grapefruit/atlas-grapefruit-limestone-back-review.jpg", alt: "Back-of-pouch studio render" },
     { src: "/images/products/grapefruit/atlas-grapefruit-lifestyle-customer-review.jpg", alt: "Atlas Grapefruit pouch, stick pack, and bottle on a sunlit stone table" },
-  { src: "/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg", alt: "Supplement Facts photographed from the production pouch" },
+  { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/4_04a1c3d2-929b-4150-bf92-64f0f83445b1.jpg?v=1769181321", alt: "Original Grapefruit Supplement Facts graphic (previous artwork)" },
 ];
 export default function FeaturedProduct() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -132,6 +132,7 @@ export default function FeaturedProduct() {
                   </button>
                 ))}
               </div>
+              {currentSlide === 3 && <p className="fp-gallery__label-note" style={{marginTop:12, fontSize:".82rem", lineHeight:1.45, color:"#514944"}}>Original artwork. The current Grapefruit pouch lists 20 calories and 5 mg vitamin B5. <a style={{textDecoration:"underline", color:"inherit"}} href="/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg">See the current label.</a></p>}
             </div>
           </div>
 
@@ -155,12 +156,12 @@ export default function FeaturedProduct() {
             />
 
             <div style={{ marginTop: 16 }}>
-              <button className="btn btn--primary btn--lg" onClick={() => void addSelectionToCart()}>Add to cart</button>
+              <button className="btn btn--primary btn--lg" onClick={() => void addSelectionToCart()}>{purchaseType === "subscribe" ? "Add subscription to cart" : "Add to cart"}</button>
             </div>
             <ul className="trust-row" aria-label="Purchase information">
               <li>16 sticks per pouch</li>
               <li>Free shipping on eligible orders ${FREE_SHIPPING_THRESHOLD}+</li>
-              <li>Packaging renders are illustrative. See slide 4 for the printed label.</li>
+              <li><a href="/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg">View current Supplement Facts</a></li>
             </ul>
           </div>
         </div>

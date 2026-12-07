@@ -158,7 +158,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // Load cart from localStorage on mount
   useEffect(() => {
-    const stored = loadCart().filter(item => (item.slug === "bottle" || (item.slug === "grapefruit" && !item.subscriptionFrequency)));
+    const stored = loadCart().filter(item => (item.slug === "bottle" || (item.slug === "grapefruit" && (!item.subscriptionFrequency || !!SELLING_PLANS[item.subscriptionFrequency]))));
     const current = stored.filter(item => !isBlackFridayProduct(item.slug) && item.slug !== "atlas-starter-kit");
     if (current.length !== stored.length) saveCart(current);
     setItems(current);
@@ -173,7 +173,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     (productSlug: string, qty = 1, subscriptionFrequency?: number) => {
       if (isBlackFridayProduct(productSlug) || productSlug === "atlas-starter-kit") return;
       if (productSlug !== "bottle" && productSlug !== "grapefruit") return;
-      if (productSlug === "grapefruit" && subscriptionFrequency) return;
+      if (productSlug === "grapefruit" && subscriptionFrequency && !SELLING_PLANS[subscriptionFrequency]) return;
       const product = PRODUCTS[productSlug];
       if (!product) return;
       if (product.oneTimeOnly) subscriptionFrequency = undefined;
@@ -263,7 +263,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // -----------------------------------------------------------------------
   const checkout = useCallback(() => {
     if (process.env.NEXT_PUBLIC_ATLAS_REVIEW === "1") return;
-    if (items.length === 0 || items.some(item => item.slug !== "bottle" && (item.slug !== "grapefruit" || !!item.subscriptionFrequency))) return;
+    if (items.length === 0 || items.some(item => item.slug !== "bottle" && (item.slug !== "grapefruit" || (!!item.subscriptionFrequency && !SELLING_PLANS[item.subscriptionFrequency])))) return;
 
     // GA4 tracking
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

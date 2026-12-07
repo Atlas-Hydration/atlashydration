@@ -1,0 +1,44 @@
+.card {
+  background: #f4f8f4;
+  border: 1px solid #d3e1d6;
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: left;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.selected { background: #eef6ef; border-color: #48725a; box-shadow: 0 0 0 1px #48725a; }
+.choice {
+  display: flex; align-items: center; gap: 13px; border: 0; width: 100%;
+  padding: 15px 16px 11px; font: inherit; background: transparent;
+  color: #222421; text-align: left; cursor: pointer;
+}
+.selected .choice :global(.po-option__radio) { border-color:#335d46; background: #335d46; box-shadow: inset 0 0 0 3px #eef6ef; }
+.copy,.prices { display: grid; gap: 3px; }
+.copy { min-width: 0; }
+.copy > strong { font-size: .99rem; letter-spacing: -.022em; }
+.saving {
+  width: fit-content; border-radius: 20px; padding: 4px 8px;
+  background: #dcece0; color: #245037; font-size: .7rem; font-weight: 750;
+  line-height: 1.2; margin-bottom: 2px;
+}
+.ship { color: #27563b; font-size: .78rem; font-weight: 650; }
+.prices { margin-left: auto; justify-items: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.prices strong { font-size: clamp(1.18rem,3vw,1.55rem); color: #245037; letter-spacing: -.04em; line-height: 1.08; }
+.prices del { font-size:.84rem; color:#5f6c62; }
+.delivery {
+  display: grid; gap: 7px; margin: 0 16px; padding: 11px 0 13px;
+  border-top: 1px solid #d7e4d9;
+}
+.frequencyLabel { font-size:.73rem; font-weight:650; color:#3c5042; }
+.frequency { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.frequency button {
+  border: 1px solid #c2d4c6; background: #fbfdfb; border-radius:8px;
+  color:#2d4f36; padding: 8px 4px; min-height:44px;
+  font: inherit; font-size:.79rem; font-weight:650; cursor:pointer;
+}
+.frequency button[aria-pressed="true"] { background:#2d5840; color:#fff; border-color:#2d5840; }
+.terms { color:#405748; font-size:.76rem; }
+.multiSave { color:#295b3d; font-weight:650; }
+.card button:focus-visible { outline:2px solid #245037; outline-offset:-2px; }
+@media (max-width:400px) { .choice {padding-inline:12px;gap:8px} .delivery {margin-inline:12px} }
+@media (prefers-reduced-motion:reduce) { .card {transition:none} }
