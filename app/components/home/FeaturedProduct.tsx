@@ -4,6 +4,7 @@ import { useState, useRef, useCallback } from "react";
 import { usePurchaseSelection } from "@/app/context/PurchaseSelectionContext";
 import { FREE_SHIPPING_THRESHOLD } from "@/app/data/formula";
 import PurchaseOptions from "@/app/components/PurchaseOptions";
+import GrapefruitStarterPack from "./GrapefruitStarterPack";
 import { resizeShopify, shopifySrcSet } from "@/app/lib/images";
 
 const images = [
@@ -163,6 +164,7 @@ export default function FeaturedProduct() {
               <li>Free shipping on eligible orders ${FREE_SHIPPING_THRESHOLD}+</li>
               <li><a href="/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg">View current Supplement Facts</a></li>
             </ul>
+            <GrapefruitStarterPack />
           </div>
         </div>
       </div>
