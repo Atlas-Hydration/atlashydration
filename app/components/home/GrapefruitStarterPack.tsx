@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./GrapefruitStarterPack.module.css";
 
 export default function GrapefruitStarterPack() {
@@ -15,11 +16,10 @@ export default function GrapefruitStarterPack() {
       <div className={styles.body}>
         <h3 id="hydration-starter-pack-title">Hydration Starter Pack</h3>
         <p>2 Grapefruit pouches (32 sticks) + a 26 oz Atlas bottle.</p>
-        <p className={styles.price}>
-          <strong>$59.99</strong> <s aria-label="Separate purchase value: 83 dollars and 97 cents">$83.97</s>{" "}
-          <span>Save $23.98</span>
-        </p>
-        <p className={styles.status}>Not yet available as a bundle.</p>
+        <div className={styles.links}>
+          <Link href="/products/grapefruit">Shop Grapefruit <span aria-hidden="true">↗</span></Link>
+          <Link href="/products/bottle">Shop the bottle <span aria-hidden="true">↗</span></Link>
+        </div>
       </div>
     </section>
   );

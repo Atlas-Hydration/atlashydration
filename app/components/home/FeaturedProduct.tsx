@@ -2,7 +2,6 @@
 
 import { useState, useRef, useCallback } from "react";
 import { usePurchaseSelection } from "@/app/context/PurchaseSelectionContext";
-import { FREE_SHIPPING_THRESHOLD } from "@/app/data/formula";
 import PurchaseOptions from "@/app/components/PurchaseOptions";
 import GrapefruitStarterPack from "./GrapefruitStarterPack";
 import { resizeShopify, shopifySrcSet } from "@/app/lib/images";
@@ -133,7 +132,7 @@ export default function FeaturedProduct() {
                   </button>
                 ))}
               </div>
-              {currentSlide === 3 && <p className="fp-gallery__label-note" style={{marginTop:12, fontSize:".82rem", lineHeight:1.45, color:"#514944"}}>Original artwork. The current Grapefruit pouch lists 20 calories and 5 mg vitamin B5. <a style={{textDecoration:"underline", color:"inherit"}} href="/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg">See the current label.</a></p>}
+              {currentSlide === 3 && <p className="fp-gallery__label-note" style={{marginTop:12, fontSize:".94rem", lineHeight:1.45, color:"#514944"}}>Original artwork. The current Grapefruit pouch lists 20 calories and 5 mg vitamin B5. <a style={{textDecoration:"underline", color:"inherit"}} href="/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg">See the current label.</a></p>}
             </div>
           </div>
 
@@ -161,8 +160,7 @@ export default function FeaturedProduct() {
             </div>
             <ul className="trust-row" aria-label="Purchase information">
               <li>16 sticks per pouch</li>
-              <li>Free shipping on eligible orders ${FREE_SHIPPING_THRESHOLD}+</li>
-              <li><a href="/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg">View current Supplement Facts</a></li>
+              <li><a href="/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg">Current Supplement Facts</a></li>
             </ul>
             <GrapefruitStarterPack />
           </div>

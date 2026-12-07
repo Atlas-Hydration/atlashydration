@@ -106,7 +106,7 @@ export default function PurchaseOptions({
             <span className={styles.copy}>
               <span className={styles.saving}>Save {money(singlePrice - subscribePrice)} per pouch</span>
               <strong>Subscribe &amp; Save 20%</strong>
-              <span className={styles.ship}>Free U.S. shipping</span>
+              <span className={styles.ship}>Free shipping</span>
             </span>
             <span className={styles.prices}>
               <strong>{money(subscribePrice)}</strong>
@@ -121,7 +121,7 @@ export default function PurchaseOptions({
                   onClick={() => { chooseSubscribe(); onFrequencyChange(weeks); }}>{weeks} weeks</button>
               ))}
             </div>
-            {isSubscribing && <span className={styles.terms}>20% off every pouch. Skip, pause, or cancel anytime.</span>}
+            {isSubscribing && <span className={styles.terms}>Skip, pause, or cancel anytime.</span>}
           </div>
         </div>
       </div>

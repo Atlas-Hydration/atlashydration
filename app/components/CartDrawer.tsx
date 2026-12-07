@@ -225,7 +225,7 @@ export default function CartDrawer() {
             Checkout
           </button>
           <p className="cart-drawer__note">
-            Shipping, taxes &amp; final discounts calculated at checkout
+            See shipping, tax and discounts at checkout.
           </p>
         </div>
       </div>

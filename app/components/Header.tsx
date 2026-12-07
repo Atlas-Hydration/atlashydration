@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/app/context/CartContext";
-import { FREE_SHIPPING_THRESHOLD } from "@/app/data/formula";
 import { useSignupPopup } from "@/app/components/SignupPopup";
 
 
@@ -29,14 +28,14 @@ const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     lead: "Free shipping",
-    detail: `on eligible orders $${FREE_SHIPPING_THRESHOLD} and up`,
-    short: `Free shipping $${FREE_SHIPPING_THRESHOLD}+`,
+    detail: "with Subscribe & Save",
+    short: "Free shipping with Subscribe & Save",
     href: "/shipping",
   },
   {
     lead: "Unlock 10% off",
-    detail: "your first eligible order when you join the Atlas list",
-    short: "Unlock 10% off your first eligible order",
+    detail: "Join the Atlas list for your first-order offer",
+    short: "Join the Atlas list for a 10% offer",
     signup: true,
   },
   {
@@ -53,7 +52,7 @@ const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     lead: "30-day guarantee",
-    detail: "Not happy? Contact us within 30 days for a full refund or exchange",
+    detail: "Not happy? Get in touch within 30 days",
     short: "30-day satisfaction guarantee",
     href: "/shipping",
   },
