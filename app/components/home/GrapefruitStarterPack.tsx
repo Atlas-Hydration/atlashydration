@@ -14,12 +14,19 @@ export default function GrapefruitStarterPack() {
         decoding="async"
       />
       <div className={styles.body}>
+        <p className={styles.kicker}>Bundle preview</p>
         <h3 id="hydration-starter-pack-title">Hydration Starter Pack</h3>
         <p>2 Grapefruit pouches (32 sticks) + a 26 oz Atlas bottle.</p>
-        <div className={styles.links}>
-          <Link href="/products/grapefruit">Shop Grapefruit <span aria-hidden="true">↗</span></Link>
-          <Link href="/products/bottle">Shop the bottle <span aria-hidden="true">↗</span></Link>
+        <div className={styles.value}>
+          <div className={styles.prices}>
+            <strong aria-label="Bundle price 59 dollars and 99 cents">$59.99</strong>
+            <s aria-label="Regular individual prices total 83 dollars and 97 cents">$83.97</s>
+          </div>
+          <span className={styles.savings}>Save $23.98</span>
         </div>
+        <Link href="/products/grapefruit" className={styles.cta}>
+          Shop Grapefruit separately <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </section>
   );
