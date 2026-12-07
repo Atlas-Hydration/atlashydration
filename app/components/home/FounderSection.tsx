@@ -35,7 +35,7 @@ export default function FounderSection() {
                 Atlas was founded by Garrett Ray, a 787 pilot who travels internationally and still makes time to train, run, and play padel. Between long-haul flights, early workouts, summer heat, and full workdays, he wanted one hydration product that held up everywhere, without sugar or filler.
               </p>
               <p>
-                So he built Atlas: 1,769mg of electrolytes, B vitamins, vitamin C, and amino acids in a stick pack that fits a carry-on, a gym bag, or a desk drawer. Zero sugar. 25 calories. Nothing to hide.
+                So he built Atlas: electrolytes in a stick pack that fits a carry-on, a gym bag, or a desk drawer.
               </p>
             </div>
             <div className="fdr__sig">

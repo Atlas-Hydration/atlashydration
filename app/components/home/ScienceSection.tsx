@@ -4,7 +4,7 @@ import { useState } from "react";
 
 interface IngredientItem {
   name: string;
-  amount: string;
+  amount?: string;
   dv?: string;
   note: string;
 }
@@ -38,33 +38,33 @@ const AminoIcon = () => (
 const groups: IngredientGroup[] = [
   {
     title: "Electrolytes",
-    dose: "1,769mg",
+    dose: "Minerals",
     icon: <ElectrolyteIcon />,
     items: [
-      { name: "Sodium", amount: "600mg", dv: "26%", note: "Main electrolyte lost in sweat" },
-      { name: "Magnesium", amount: "200mg", dv: "48%", note: "Muscle and nerve function" },
-      { name: "Potassium", amount: "500mg", dv: "11%", note: "Works alongside sodium for fluid balance" },
+      { name: "Sodium", note: "Main electrolyte lost in sweat" },
+      { name: "Magnesium", note: "Muscle and nerve function" },
+      { name: "Potassium", note: "Works alongside sodium for fluid balance" },
     ],
   },
   {
     title: "Vitamins",
-    dose: "128mg",
+    dose: "B + C",
     icon: <VitaminIcon />,
     items: [
-      { name: "Vitamin C", amount: "90mg", dv: "100%", note: "Immune support & antioxidant" },
-      { name: "Vitamin B3", amount: "24mg", dv: "240%", note: "Niacin — energy metabolism" },
-      { name: "Vitamin B5", amount: "12mg", dv: "150%", note: "Pantethine — energy metabolism" },
-      { name: "Vitamin B6", amount: "2mg", dv: "118%", note: "Neurotransmitter production" },
-      { name: "Vitamin B12", amount: "8mcg", dv: "333%", note: "Red blood cell formation" },
+      { name: "Vitamin C", note: "Immune support & antioxidant" },
+      { name: "Vitamin B3", note: "Niacin — energy metabolism" },
+      { name: "Vitamin B5", note: "Pantothenic acid" },
+      { name: "Vitamin B6", note: "Neurotransmitter production" },
+      { name: "Vitamin B12", note: "Red blood cell formation" },
     ],
   },
   {
     title: "Amino Acids",
-    dose: "1,200mg",
+    dose: "L-Glutamine + L-Alanine",
     icon: <AminoIcon />,
     items: [
-      { name: "L-Glutamine", amount: "1,000mg", note: "Gut health & immune function" },
-      { name: "L-Alanine", amount: "200mg", note: "Muscle recovery & endurance" },
+      { name: "L-Glutamine", note: "Gut health & immune function" },
+      { name: "L-Alanine", note: "Muscle recovery & endurance" },
     ],
   },
 ];
@@ -78,7 +78,7 @@ function IngredientPopup({ group, onClose }: { group: IngredientGroup; onClose: 
             <div className="ingredient-popup__icon-badge">{group.icon}</div>
             <div>
               <div className="ingredient-popup__title">{group.title}</div>
-              <div className="ingredient-popup__dose">{group.dose} per serving</div>
+              <div className="ingredient-popup__dose">{group.dose}</div>
             </div>
           </div>
           <button className="ingredient-popup__close" onClick={onClose} aria-label="Close">
@@ -115,7 +115,7 @@ export default function ScienceSection() {
             <div className="science__left">
               <h2 className="science__heading">Hydration,<br />Designed with Purpose</h2>
               <p className="science__desc">
-                Zero-sugar electrolytes with B vitamins, vitamin C, and amino acids. Every ingredient is listed, with no proprietary blends.
+                Explore the roles of electrolytes, vitamins, and amino acids. Check the final Grapefruit label for the exact serving amounts.
               </p>
               <div className="science__badges">
                 <div className="science__badge">

@@ -35,15 +35,15 @@ const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     lead: "Made in USA",
-    detail: "Third-party tested · zero sugar · 25 calories per stick",
+    detail: "Third-party tested · zero sugar",
     short: "Made in USA · Third-party tested",
     href: "/#science",
   },
   {
     lead: "Inside every stick",
-    detail: "1,769mg electrolytes · B vitamins + vitamin C · L-Glutamine + L-Alanine",
-    short: "Electrolytes, vitamins + amino acids",
-    href: "/products/strawberry-lemonade#supplement-facts",
+    detail: "Grapefruit electrolytes · 16 sticks per pouch",
+    short: "Grapefruit · 16 sticks per pouch",
+    href: "/#products",
   },
   {
     lead: "30-day guarantee",
@@ -53,9 +53,9 @@ const ANNOUNCEMENTS: Announcement[] = [
   },
   {
     lead: "New flavor",
-    detail: "Grapefruit Zest is available to pre-order",
-    short: "Grapefruit Zest: pre-order now",
-    href: "/products/grapefruit",
+    detail: "Get notified when Grapefruit is available",
+    short: "Grapefruit: get notified",
+    href: "/#grapefruit-waitlist",
   },
   {
     lead: "New",

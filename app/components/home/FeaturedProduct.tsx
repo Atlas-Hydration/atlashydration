@@ -1,44 +1,16 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
-import { usePurchaseSelection } from "@/app/context/PurchaseSelectionContext";
-import { BLACK_FRIDAY } from "@/app/data/blackFriday";
+import { useState, useRef, useCallback } from "react";
 import { FREE_SHIPPING_THRESHOLD } from "@/app/data/formula";
-import PurchaseOptions from "@/app/components/PurchaseOptions";
 import { resizeShopify, shopifySrcSet } from "@/app/lib/images";
 
-const FLAVOR_IMAGES = {
-  "strawberry-lemonade": [
-    { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/1_e4b7eae7-01d9-430c-9655-7949d910deb6.jpg?v=1771507844", alt: "Atlas Strawberry Lemonade pouch and stick pack" },
-    { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/2_e035ddf8-ce06-45b8-a18b-9c44b182ef6c.jpg?v=1771507845", alt: "Atlas Strawberry Lemonade lifestyle" },
-    { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/3_ef424a03-cf99-4791-be11-6c35c35c9a78.jpg?v=1771507844", alt: "Atlas Strawberry Lemonade mixing" },
-    { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/5_6e370a4a-9031-4d8e-a7f2-59e717e0d02d.jpg?v=1771507860", alt: "Atlas Strawberry Lemonade ingredients" },
-    { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/6_b41fe7f1-0bca-41d3-8bf7-db4414e95a05.jpg?v=1771507860", alt: "Atlas Strawberry Lemonade supplement facts" },
-    { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/4_b0347d0a-fc88-4c2b-b4a7-3946604c666e.jpg?v=1771507860", alt: "Atlas Strawberry Lemonade active lifestyle" },
-  ],
-  grapefruit: [
-    { src: "/images/products/grapefruit/atlas-grapefruit-cover.jpg", alt: "Atlas Grapefruit pouch and stick pack" },
-    { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/4_04a1c3d2-929b-4150-bf92-64f0f83445b1.jpg?v=1769181321", alt: "Atlas Grapefruit supplement facts" },
-  ],
-};
-
+const images = [{ src: "/images/products/grapefruit/grapefruit-production-pouch.png", alt: "Photograph of the Atlas Grapefruit Zest pouch" }];
 export default function FeaturedProduct() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const [adding, setAdding] = useState(false);
   // The selection lives in PurchaseSelectionContext so the sticky bar and the
   // bottom Order button add exactly what is selected here.
-  const {
-    flavor: selectedFlavor, setFlavor: setSelectedFlavor,
-    purchaseType, setPurchaseType,
-    frequency, setFrequency,
-    qty, setQty,
-    customQtyOpen, setCustomQtyOpen,
-    addBottle, setAddBottle,
-    isPreorder, total: addTotal, addSelectionToCart,
-  } = usePurchaseSelection();
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragStartX = useRef(0);
   const galleryRef = useRef<HTMLDivElement>(null);
 
@@ -76,22 +48,6 @@ export default function FeaturedProduct() {
       setIsDragging(false);
     }
   }, [isDragging, dragOffset, next, prev]);
-
-  const images = FLAVOR_IMAGES[selectedFlavor];
-
-  // Reset slide to 0 when flavor changes
-  useEffect(() => {
-    setCurrentSlide(0);
-    setDragOffset(0);
-  }, [selectedFlavor]);
-
-
-  const handleAdd = async () => {
-    setAdding(true);
-    await addSelectionToCart();
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setAdding(false), 1200);
-  };
 
   const translateX = -currentSlide * 100 + (isDragging ? (dragOffset / (galleryRef.current?.offsetWidth || 375)) * 100 : 0);
 
@@ -134,6 +90,7 @@ export default function FeaturedProduct() {
                   ))}
                 </div>
               </div>
+              {images.length > 1 && <>
               <button className="fp-gallery__arrow fp-gallery__arrow--prev" aria-label="Previous image" onClick={prev}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6" /></svg>
               </button>
@@ -162,69 +119,22 @@ export default function FeaturedProduct() {
                   </button>
                 ))}
               </div>
+              </>}
             </div>
           </div>
 
           {/* Info */}
           <div className="featured-product__info">
-            <p className="featured-product__eyebrow">{isPreorder ? "Coming Soon" : "Best Seller"}</p>
-            <h2 className="featured-product__title">{selectedFlavor === "grapefruit" ? "Grapefruit" : "Strawberry Lemonade"}<br />Electrolyte Mix</h2>
-            {!isPreorder && (
-              <div className="featured-product__rating">
-                <span className="junip-product-summary" data-product-id="7693950255178" />
-              </div>
-            )}
-            <p className="featured-product__subtitle">
-              1,769mg electrolytes, B vitamins, vitamin C, and amino acids. Zero sugar. 16 stick packs per box.
-            </p>
-            <div className="featured-product__badges">
-              <span className="featured-product__badge">Zero Sugar</span>
-              <span className="featured-product__badge">Non-GMO</span>
-              <span className="featured-product__badge">Made in USA</span>
-              <span className="featured-product__badge">25 Calories</span>
-            </div>
-
-            {/* Flavor Selector */}
-            <div className="flavor-selector--circles">
-              <button type="button" className={`flavor-circle flavor-circle--strawberry${selectedFlavor === "strawberry-lemonade" ? " active" : ""}`} onClick={() => setSelectedFlavor("strawberry-lemonade")}>
-                <span className="flavor-circle__dot" />Strawberry Lemonade
-              </button>
-              <button type="button" className={`flavor-circle flavor-circle--grapefruit${selectedFlavor === "grapefruit" ? " active" : ""}`} onClick={() => setSelectedFlavor("grapefruit")}>
-                <span className="flavor-circle__dot" />Grapefruit
-              </button>
-            </div>
-
-
-            {!isPreorder ? <p><strong>1 pouch · {BLACK_FRIDAY.sticks} sticks</strong><br />{BLACK_FRIDAY.shipping}</p> : <PurchaseOptions
-              slug={selectedFlavor}
-              purchaseType={purchaseType}
-              onPurchaseTypeChange={setPurchaseType}
-              qty={qty}
-              onQtyChange={setQty}
-              customQtyOpen={customQtyOpen}
-              onCustomQtyOpenChange={setCustomQtyOpen}
-              frequency={frequency}
-              onFrequencyChange={setFrequency}
-              addBottle={addBottle}
-              onAddBottleChange={setAddBottle}
-            />}
-
+            <p className="featured-product__eyebrow">Coming Soon</p>
+            <h2 className="featured-product__title">Grapefruit<br />Electrolyte Mix</h2>
+            <p className="featured-product__subtitle">A clean, refreshing twist on daily hydration. 16 sticks per pouch.</p>
             <div style={{ marginTop: 16 }}>
-              <button
-                className={`btn btn--primary btn--lg${adding ? " btn--added" : ""}`}
-                onClick={handleAdd}
-              >
-                {adding ? (isPreorder ? "Added" : "Opening checkout…") : isPreorder ? "Pre-Order" : `Buy one pouch — $${addTotal.toFixed(2)}`}
-              </button>
+              <a className="btn btn--primary btn--lg" href="#grapefruit-waitlist">Launch updates</a>
             </div>
-
-            <ul className="trust-row" aria-label="Why customers feel good buying Atlas">
-              <li>Third-party tested</li>
-              <li>Made in USA</li>
-              {isPreorder ? <>
-                <li>Free shipping over ${FREE_SHIPPING_THRESHOLD}</li>
-                <li>Skip or cancel subscriptions anytime</li>
-              </> : <li>One-time purchase</li>}
+            <ul className="trust-row" aria-label="Purchase information">
+              <li>16 sticks per pouch</li>
+              <li>Free shipping on eligible orders ${FREE_SHIPPING_THRESHOLD}+</li>
+              <li>Not yet available</li>
             </ul>
           </div>
         </div>

@@ -52,6 +52,7 @@ async function klaviyoRequest(path: string, headers: Record<string, string>, pay
 }
 
 export async function POST(request: Request) {
+  if (process.env.NEXT_PUBLIC_ATLAS_REVIEW === "1") return Response.json({ error: "Preview only" }, { status: 403 });
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (isRateLimited(ip)) {
     return NextResponse.json({ error: "Too many requests" }, { status: 429 });

@@ -19,6 +19,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  ...(process.env.NEXT_PUBLIC_ATLAS_REVIEW === "1" ? { robots: { index: false, follow: false } } : {}),
   title: "Atlas Hydration | Premium Electrolyte Drink Mix",
   description:
     "Zero sugar, 1,769mg electrolytes, B vitamins, and amino acids. Premium hydration for peak performance.",

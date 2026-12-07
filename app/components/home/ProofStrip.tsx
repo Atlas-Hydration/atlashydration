@@ -1,22 +1,9 @@
-import { FORMULA, FORMULA_TOTAL, FREE_SHIPPING_THRESHOLD } from "@/app/data/formula";
+import { FREE_SHIPPING_THRESHOLD } from "@/app/data/formula";
 
-// Product figures mirror the Supplement Facts label (see app/data/formula.ts);
-// policy items mirror the shipping/returns page and subscription terms.
 const items = [
-  `${FORMULA_TOTAL}mg electrolytes`,
-  `${FORMULA.sugarG}g sugar`,
-  `${FORMULA.calories} calories`,
-  "Vitamins + amino acids",
-  `${FORMULA.sodiumMg}mg sodium`,
-  `${FORMULA.potassiumMg}mg potassium`,
-  `${FORMULA.magnesiumMg}mg magnesium`,
-  "L-Glutamine + L-Alanine",
-  "Sweetened with stevia + allulose",
+  "Grapefruit", "Electrolyte drink mix", "16 sticks per pouch",
+  "Made for cold water", "Atlas Performance Bottle",
   `Free standard shipping on $${FREE_SHIPPING_THRESHOLD}+`,
-  "Made in USA",
-  "Third-party tested",
-  "Non-GMO",
-  "16 sticks per box",
   "30-day satisfaction guarantee",
 ];
 

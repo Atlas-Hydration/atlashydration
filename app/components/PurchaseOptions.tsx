@@ -147,7 +147,7 @@ export default function PurchaseOptions({
               <span>
                 {oneTimeTotal >= FREE_SHIPPING_THRESHOLD
                   ? "Free shipping included"
-                  : `Free standard shipping with the $50 starter kit`}
+                  : `Free standard shipping on eligible orders $50+`}
               </span>
             </div>
           </div>

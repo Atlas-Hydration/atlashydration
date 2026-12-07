@@ -5,16 +5,10 @@ import { usePurchaseSelection } from "@/app/context/PurchaseSelectionContext";
 
 const flavors = [
   {
-    key: "strawberry",
-    product: "strawberry-lemonade" as const,
-    name: "Strawberry Lemonade",
-    thumb: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/1_e4b7eae7-01d9-430c-9655-7949d910deb6.jpg?v=1771507844",
-  },
-  {
     key: "grapefruit",
     product: "grapefruit" as const,
     name: "Grapefruit",
-    thumb: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/1_1a252c57-dc62-4c7b-a6b1-0f9677ce6b6f.jpg?v=1769181320",
+    thumb: "/images/products/grapefruit/grapefruit-production-pouch.png",
   },
 ];
 
@@ -22,7 +16,7 @@ export default function StickyBuyBar() {
   const [visible, setVisible] = useState(false);
   // Flavor, offer, quantity, plan and bottle all come from the main buy box, so
   // this bar adds exactly what is selected there.
-  const { flavor: selectedFlavor, setFlavor, total, offerLabel, isPreorder, addSelectionToCart } = usePurchaseSelection();
+  const { flavor: selectedFlavor, setFlavor } = usePurchaseSelection();
   const activeFlavor = Math.max(0, flavors.findIndex((f) => f.product === selectedFlavor));
   const flavor = flavors[activeFlavor];
 
@@ -63,7 +57,7 @@ export default function StickyBuyBar() {
           />
           <div className="sticky-buy__info">
             <span className="sticky-buy__name">{flavor.name}</span>
-            <span className="sticky-buy__price">${total.toFixed(2)} · {offerLabel}</span>
+            <span className="sticky-buy__price">Coming soon</span>
           </div>
           <div className="sticky-buy__flavors">
             {flavors.map((f, i) => (
@@ -76,12 +70,7 @@ export default function StickyBuyBar() {
             ))}
           </div>
         </div>
-        <button
-          className="sticky-buy__btn"
-          onClick={() => addSelectionToCart()}
-        >
-          <span className="sticky-buy__btn-text">{isPreorder ? "Pre-Order" : "Buy one pouch"}</span>
-        </button>
+        <a className="sticky-buy__btn" href="#grapefruit-waitlist"><span className="sticky-buy__btn-text">Launch updates</span></a>
       </div>
     </div>
   );

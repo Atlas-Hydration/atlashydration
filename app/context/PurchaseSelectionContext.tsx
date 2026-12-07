@@ -46,7 +46,7 @@ const PurchaseSelectionContext = createContext<PurchaseSelection | null>(null);
 
 export function PurchaseSelectionProvider({ children }: { children: ReactNode }) {
   const { addToCart } = useCart();
-  const [flavor, updateFlavor] = useState<PurchaseFlavor>("strawberry-lemonade");
+  const [flavor, updateFlavor] = useState<PurchaseFlavor>("grapefruit");
   const [purchaseType, setPurchaseType] = useState<PurchaseType>("onetime");
   const [frequency, setFrequency] = useState(2);
   const [qty, setQty] = useState(1);
@@ -85,6 +85,7 @@ export function PurchaseSelectionProvider({ children }: { children: ReactNode })
     : `${pouches}${bottleIncluded ? " + bottle" : ""}`;
 
   const addSelectionToCart = useCallback(async () => {
+    if (process.env.NEXT_PUBLIC_ATLAS_REVIEW === "1") return;
     if (isSale) { openBlackFridayCheckout(); return; }
     if (isStarter) { addToCart("atlas-starter-kit", 1); return; }
     await addToCart(flavor, qty, isSubscribing ? frequency : undefined);

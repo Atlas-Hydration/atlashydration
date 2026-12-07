@@ -12,7 +12,7 @@ const streamParams = (id: string) =>
 
 export default function DarkCta() {
   // Same selection (flavor, offer, quantity, plan, bottle) as the main buy box.
-  const { flavor, total, isPreorder, addSelectionToCart } = usePurchaseSelection();
+  const { flavor } = usePurchaseSelection();
 
   return (
     <section className="cta-dark cta-dark--video" aria-label="Buy now">
@@ -50,14 +50,9 @@ export default function DarkCta() {
             <span className="wave-text">{PRODUCTS[flavor].name.replace(" ", "\u00a0")}?</span>
           </h2>
           <p className="cta-dark__text">
-            16 stick packs. 1,769mg electrolytes. Zero sugar. 25 calories.
+            A clean, refreshing twist on daily hydration.
           </p>
-          <button
-            className="cta-dark__btn"
-            onClick={() => addSelectionToCart()}
-          >
-            {isPreorder ? "Pre-Order" : "Order"} &mdash; ${total.toFixed(2)}
-          </button>
+          <a className="cta-dark__btn" href="#grapefruit-waitlist">Launch updates</a>
         </div>
       </div>
     </section>

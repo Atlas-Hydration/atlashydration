@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FORMULA, FORMULA_TOTAL, FORMULA_ELECTROLYTE_BREAKDOWN } from "@/app/data/formula";
-
-const ELECTROLYTE_ANSWER = `Each Strawberry Lemonade stick pack contains ${FORMULA_ELECTROLYTE_BREAKDOWN}. See the Supplement Facts on the product page for every ingredient and daily value.`;
+const ELECTROLYTE_ANSWER = "Grapefruit is an electrolyte drink mix. The finalized Grapefruit Supplement Facts will be available before orders open.";
 
 function buildFaqItems() {
   return [
@@ -13,16 +11,16 @@ function buildFaqItems() {
     },
     {
       question: "Is Atlas sugar-free?",
-      answer: `Yes. Atlas has <strong>zero grams of sugar</strong> and <strong>${FORMULA.calories} calories per stick pack</strong>. It is sweetened with stevia leaf extract and allulose.`,
+      answer: "Check the final Grapefruit Supplement Facts and ingredient list when orders open.",
     },
     {
       question: "How does Atlas compare to other electrolyte mixes?",
-      answer: `Every brand formulates differently, so we suggest comparing labels side by side. Atlas provides <strong>${FORMULA_TOTAL}mg total electrolytes</strong>, zero sugar, and ${FORMULA.calories} calories per stick, plus B vitamins, vitamin C, L-Glutamine, and L-Alanine.`,
+      answer: "Compare serving size and Supplement Facts side by side; formulas vary by flavor and brand.",
     },
     {
       question: "What vitamins and amino acids are included?",
       answer:
-        '<strong>Vitamin C</strong> (90mg), <strong>B3</strong> (24mg), <strong>B5</strong> (12mg), <strong>B6</strong> (2mg), and <strong>B12</strong> (8mcg). For recovery support: <strong>1,000mg L-Glutamine</strong> and <strong>200mg L-Alanine</strong>.',
+        "The finalized Grapefruit Supplement Facts will list amounts per stick.",
     },
     {
       question: "How do I use Atlas?",

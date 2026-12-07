@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import { PRODUCTS } from "@/app/data/products";
 
 // Shopify's own "cart permalink" format: /cart/{variantId}:{qty},{variantId}:{qty},...
 // Meta/Instagram's checkout handoff builds this URL against whatever domain is set as
@@ -22,7 +23,13 @@ export default function CartPermalinkClient({ permalink }: { permalink: string }
 
     // Next.js can hand this segment back still percent-encoded (":" as "%3A"),
     // so decode it before splitting on "," and ":".
-    const decodedPermalink = decodeURIComponent(permalink);
+    let decodedPermalink = "";
+    try { decodedPermalink = decodeURIComponent(permalink); } catch { /* invalid link */ }
+    const bottle = PRODUCTS.bottle.variantId.split("/").pop();
+    if (!new RegExp(`^${bottle}:[1-9][0-9]{0,2}$`).test(decodedPermalink)) {
+      window.location.replace("/#grapefruit-waitlist");
+      return;
+    }
     const items = decodedPermalink
       .split(",")
       .map((entry) => {

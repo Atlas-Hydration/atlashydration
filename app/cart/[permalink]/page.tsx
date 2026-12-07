@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import CartPermalinkClient from "./CartPermalinkClient";
 import { PRODUCTS } from "@/app/data/products";
 
@@ -21,6 +22,10 @@ export default async function CartPermalinkPage({
   params: Promise<{ permalink: string }>;
 }) {
   const { permalink } = await params;
+  let decoded = "";
+  try { decoded = decodeURIComponent(permalink); } catch { /* invalid link */ }
+  const bottle = PRODUCTS.bottle.variantId.split("/").pop();
+  if (!new RegExp(`^${bottle}:[1-9][0-9]{0,2}$`).test(decoded)) redirect("/#grapefruit-waitlist");
   return (
     <Suspense fallback={null}>
       <CartPermalinkClient permalink={permalink} />

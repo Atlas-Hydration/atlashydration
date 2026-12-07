@@ -2,22 +2,22 @@ import Link from "next/link";
 
 const specs = [
   {
-    stat: "1,769",
-    unit: "mg electrolytes",
+    stat: "3",
+    unit: "key electrolytes",
     title: "Clear electrolyte dosing",
     text: "Sodium, potassium, and magnesium in every stick, with the full breakdown printed on the label. Sodium is the electrolyte you lose most in sweat.",
   },
   {
-    stat: "7",
-    unit: "added nutrients",
+    stat: "B + C",
+    unit: "vitamins",
     title: "Vitamins and amino acids",
-    text: "Vitamin C and B vitamins (niacin, pantethine, B6, B12), plus L-Glutamine and L-Alanine, for the days you train hard and travel harder.",
+    text: "Vitamin C and B vitamins (niacin, B5, B6, B12), plus L-Glutamine and L-Alanine, for the days you train hard and travel harder.",
   },
   {
-    stat: "0",
-    unit: "g sugar",
-    title: "Zero sugar, 25 calories",
-    text: "Sweetened with stevia and allulose. No artificial flavors and no synthetic dyes.",
+    stat: "16",
+    unit: "sticks per pouch",
+    title: "Meet Grapefruit",
+    text: "A clean, refreshing twist on daily hydration.",
   },
   {
     stat: "1",
@@ -51,7 +51,7 @@ export default function WhyAtlasSection() {
                 </li>
               ))}
             </ul>
-            <Link href="/products/strawberry-lemonade" className="btn btn--dark btn--lg">Shop Strawberry Lemonade</Link>
+            <Link href="/#products" className="btn btn--dark btn--lg">Explore Grapefruit</Link>
           </div>
 
           <ul className="built__list">

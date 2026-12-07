@@ -20,7 +20,7 @@ import { PurchaseSelectionProvider } from "@/app/context/PurchaseSelectionContex
 export const metadata: Metadata = {
   title: "Atlas Hydration | Zero-Sugar Electrolyte Mixes",
   description:
-    "Shop premium zero-sugar electrolyte drink mixes with 1,769mg electrolytes, B vitamins, and amino acids. Shop Strawberry Lemonade and explore Atlas Grapefruit.",
+    "Explore Atlas Grapefruit, a clean, refreshing twist on daily hydration.",
   keywords:
     "electrolyte drink mix, zero sugar electrolytes, sports hydration, Atlas Hydration, electrolyte powder, sugar free hydration, recovery drink",
   alternates: { canonical: "https://atlas-hydration.com/" },
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     url: "https://atlas-hydration.com/",
     title: "Atlas Hydration | Zero-Sugar Electrolyte Mixes",
     description:
-      "Premium zero-sugar electrolyte drink mixes with 1,769mg electrolytes, B vitamins, and amino acids. Shop Strawberry Lemonade and explore Atlas Grapefruit.",
+      "Explore Atlas Grapefruit, a clean, refreshing twist on daily hydration.",
     siteName: "Atlas Hydration",
-    images: ["https://cdn.shopify.com/s/files/1/0595/8133/3578/files/1_e4b7eae7-01d9-430c-9655-7949d910deb6.jpg?v=1771507844"],
+    images: ["https://atlas-hydration.com/images/products/grapefruit/grapefruit-production-pouch.png"],
   },
 };
 
@@ -42,7 +42,7 @@ const organizationJsonLd = {
   name: "Atlas Hydration",
   url: "https://atlas-hydration.com",
   logo: "https://atlas-hydration.com/logo.svg",
-  description: "Premium zero-sugar electrolyte drink mixes with 1,769mg electrolytes, B vitamins, and amino acids.",
+  description: "Daily performance hydration.",
   sameAs: [
     "https://www.instagram.com/atlashydration",
     "https://www.tiktok.com/@atlashydration",

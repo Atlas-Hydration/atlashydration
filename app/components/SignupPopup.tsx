@@ -182,7 +182,7 @@ function SignupModal({ onClose }: { onClose: () => void }) {
                 {copied ? "Copied to your clipboard." : " "}
               </p>
 
-              <Link href="/products/strawberry-lemonade" className="wp__cta" onClick={onClose}>
+              <Link href="/#products" className="wp__cta" onClick={onClose}>
                 Start shopping
               </Link>
             </div>
