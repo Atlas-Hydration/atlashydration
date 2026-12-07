@@ -9,7 +9,6 @@ import WhyAtlasSection from "@/app/components/home/WhyAtlasSection";
 import HydrationBenefits from "@/app/components/home/HydrationBenefits";
 import BlogSection from "@/app/components/home/BlogSection";
 import FounderSection from "@/app/components/home/FounderSection";
-import GrapefruitWaitlist from "@/app/components/home/GrapefruitWaitlist";
 import FaqSection from "@/app/components/home/FaqSection";
 import DarkCta from "@/app/components/home/DarkCta";
 import StickyBuyBar from "@/app/components/home/StickyBuyBar";
@@ -73,7 +72,6 @@ export default function Home() {
       <FounderSection />
       <HydrationBenefits />
       <BlogSection />
-      <GrapefruitWaitlist />
       <FaqSection />
       <DarkCta />
       <StickyBuyBar />

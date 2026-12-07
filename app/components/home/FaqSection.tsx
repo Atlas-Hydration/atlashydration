@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-const ELECTROLYTE_ANSWER = "Grapefruit is an electrolyte drink mix. The finalized Grapefruit Supplement Facts will be available before orders open.";
+const ELECTROLYTE_ANSWER = "Each Grapefruit Zest stick contains 600 mg sodium, 500 mg potassium, and 200 mg magnesium. See the printed Supplement Facts for the full breakdown.";
 
 function buildFaqItems() {
   return [
@@ -11,7 +11,7 @@ function buildFaqItems() {
     },
     {
       question: "Is Atlas sugar-free?",
-      answer: "Check the final Grapefruit Supplement Facts and ingredient list when orders open.",
+      answer: "Yes. The printed Grapefruit Zest label lists 0 g sugar, 5 g total carbohydrate, and 20 calories per stick.",
     },
     {
       question: "How does Atlas compare to other electrolyte mixes?",
@@ -20,7 +20,7 @@ function buildFaqItems() {
     {
       question: "What vitamins and amino acids are included?",
       answer:
-        "The finalized Grapefruit Supplement Facts will list amounts per stick.",
+        "See the printed Grapefruit Supplement Facts for vitamins and amounts per stick.",
     },
     {
       question: "How do I use Atlas?",

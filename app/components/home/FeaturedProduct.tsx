@@ -1,16 +1,30 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
+import { usePurchaseSelection } from "@/app/context/PurchaseSelectionContext";
 import { FREE_SHIPPING_THRESHOLD } from "@/app/data/formula";
+import PurchaseOptions from "@/app/components/PurchaseOptions";
 import { resizeShopify, shopifySrcSet } from "@/app/lib/images";
 
-const images = [{ src: "/images/products/grapefruit/grapefruit-production-pouch.png", alt: "Photograph of the Atlas Grapefruit Zest pouch" }];
+const images = [
+  { src: "/images/products/grapefruit/atlas-grapefruit-limestone-customer.jpg", alt: "Atlas Grapefruit pouch and stick pack on limestone" },
+    { src: "/images/products/grapefruit/atlas-grapefruit-limestone-back-review.jpg", alt: "Back-of-pouch studio render" },
+    { src: "/images/products/grapefruit/atlas-grapefruit-lifestyle-customer-review.jpg", alt: "Atlas Grapefruit pouch, stick pack, and bottle on a sunlit stone table" },
+  { src: "/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg", alt: "Supplement Facts photographed from the production pouch" },
+];
 export default function FeaturedProduct() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   // The selection lives in PurchaseSelectionContext so the sticky bar and the
   // bottom Order button add exactly what is selected here.
+  const {
+    purchaseType, setPurchaseType, addSelectionToCart,
+    frequency, setFrequency,
+    qty, setQty,
+    customQtyOpen, setCustomQtyOpen,
+    addBottle, setAddBottle,
+  } = usePurchaseSelection();
   const dragStartX = useRef(0);
   const galleryRef = useRef<HTMLDivElement>(null);
 
@@ -90,7 +104,6 @@ export default function FeaturedProduct() {
                   ))}
                 </div>
               </div>
-              {images.length > 1 && <>
               <button className="fp-gallery__arrow fp-gallery__arrow--prev" aria-label="Previous image" onClick={prev}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M15 18l-6-6 6-6" /></svg>
               </button>
@@ -119,22 +132,35 @@ export default function FeaturedProduct() {
                   </button>
                 ))}
               </div>
-              </>}
             </div>
           </div>
 
           {/* Info */}
           <div className="featured-product__info">
-            <p className="featured-product__eyebrow">Coming Soon</p>
+            <p className="featured-product__eyebrow">New flavor</p>
             <h2 className="featured-product__title">Grapefruit<br />Electrolyte Mix</h2>
             <p className="featured-product__subtitle">A clean, refreshing twist on daily hydration. 16 sticks per pouch.</p>
+            <PurchaseOptions
+              slug="grapefruit"
+              purchaseType={purchaseType}
+              onPurchaseTypeChange={setPurchaseType}
+              qty={qty}
+              onQtyChange={setQty}
+              customQtyOpen={customQtyOpen}
+              onCustomQtyOpenChange={setCustomQtyOpen}
+              frequency={frequency}
+              onFrequencyChange={setFrequency}
+              addBottle={addBottle}
+              onAddBottleChange={setAddBottle}
+            />
+
             <div style={{ marginTop: 16 }}>
-              <a className="btn btn--primary btn--lg" href="#grapefruit-waitlist">Launch updates</a>
+              <button className="btn btn--primary btn--lg" onClick={() => void addSelectionToCart()}>Add to cart</button>
             </div>
             <ul className="trust-row" aria-label="Purchase information">
               <li>16 sticks per pouch</li>
               <li>Free shipping on eligible orders ${FREE_SHIPPING_THRESHOLD}+</li>
-              <li>Not yet available</li>
+              <li>Packaging renders are illustrative. See slide 4 for the printed label.</li>
             </ul>
           </div>
         </div>

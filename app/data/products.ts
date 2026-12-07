@@ -76,13 +76,13 @@ export const PRODUCTS: Record<string, Product> = {
     color: "#f5a623",
     colorRgb: "245, 166, 35",
     images: [
-      "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/1_1a252c57-dc62-4c7b-a6b1-0f9677ce6b6f.jpg?v=1769181320",
+      "/images/products/grapefruit/atlas-grapefruit-limestone-customer.jpg",
       "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/3_895d9a50-ff83-4081-a78b-7c5034614a38.jpg?v=1769181320",
       "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/6_9aa2f5c5-dc91-499b-a36e-2ddb0ba45f49.jpg?v=1769181321",
-      "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/4_04a1c3d2-929b-4150-bf92-64f0f83445b1.jpg?v=1769181321",
+      "/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg",
     ],
     description:
-      "Bright, citrusy grapefruit flavor that energizes and hydrates. Zero sugar, loaded with electrolytes and essential vitamins for peak performance.",
+      "A clean, refreshing twist on daily hydration. 16 sticks per pouch.",
     tags: [
       "Zero Sugar",
       "16 Sticks",

@@ -203,12 +203,12 @@ export default function BottleSection() {
 
             <section className={styles.offer} aria-label="Hydration Starter Pack">
               <div className={`complete-kit ${styles.row}`}>
-                <div className="complete-kit__visual"><img className="complete-kit__img" src="/images/products/grapefruit/grapefruit-production-pouch.png" alt="Atlas Grapefruit pouch" loading="lazy" /><img className="complete-kit__img complete-kit__img--bottle" src="/images/products/bottle/atlas-bottle-studio.jpg" alt="Atlas 26 oz bottle" loading="lazy" /></div>
+                <div className="complete-kit__visual"><img className="complete-kit__img" src="/images/products/grapefruit/atlas-grapefruit-limestone-customer.jpg" alt="Atlas Grapefruit pouch" loading="lazy" /><img className="complete-kit__img complete-kit__img--bottle" src="/images/products/bottle/atlas-bottle-studio.jpg" alt="Atlas 26 oz bottle" loading="lazy" /></div>
                 <div className="complete-kit__info"><h3 className="complete-kit__name">Hydration Starter Pack</h3><p className="complete-kit__contents">2 Grapefruit pouches · 32 sticks + Atlas 26 oz bottle</p>
-                </div>
-                <a className={`complete-kit__btn ${styles.button}`} href="#grapefruit-waitlist">Launch updates</a>
+                <div className="complete-kit__price-row"><strong className="complete-kit__price">$59.99</strong> <s className="complete-kit__price-original">$83.97</s> <span className="complete-kit__save-badge">Save $23.98</span></div></div>
+                <a className={`complete-kit__btn ${styles.button}`} href="#products">Shop pouches</a>
               </div>
-              <div className={styles.footer}><span>Coming soon · Not yet available</span></div>
+              <div className={styles.footer}><span>Bundle not available online</span></div>
             </section>
           </div>
         </div>

@@ -52,7 +52,7 @@ export default function DarkCta() {
           <p className="cta-dark__text">
             A clean, refreshing twist on daily hydration.
           </p>
-          <a className="cta-dark__btn" href="#grapefruit-waitlist">Launch updates</a>
+          <a className="cta-dark__btn" href="#products">Shop Grapefruit</a>
         </div>
       </div>
     </section>

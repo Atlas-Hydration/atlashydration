@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import styles from "./GrapefruitScience.module.css";
 
 interface IngredientItem {
   name: string;
@@ -41,9 +42,9 @@ const groups: IngredientGroup[] = [
     dose: "Minerals",
     icon: <ElectrolyteIcon />,
     items: [
-      { name: "Sodium", note: "Main electrolyte lost in sweat" },
-      { name: "Magnesium", note: "Muscle and nerve function" },
-      { name: "Potassium", note: "Works alongside sodium for fluid balance" },
+      { name: "Sodium", amount: "600 mg", note: "Main electrolyte lost in sweat" },
+      { name: "Magnesium", amount: "200 mg", note: "Muscle and nerve function" },
+      { name: "Potassium", amount: "500 mg", note: "Works alongside sodium for fluid balance" },
     ],
   },
   {
@@ -51,9 +52,9 @@ const groups: IngredientGroup[] = [
     dose: "B + C",
     icon: <VitaminIcon />,
     items: [
-      { name: "Vitamin C", note: "Immune support & antioxidant" },
+      { name: "Vitamin C", amount: "90 mg", note: "Immune support & antioxidant" },
       { name: "Vitamin B3", note: "Niacin — energy metabolism" },
-      { name: "Vitamin B5", note: "Pantothenic acid" },
+      { name: "Vitamin B5", amount: "5 mg", note: "See the Grapefruit Supplement Facts" },
       { name: "Vitamin B6", note: "Neurotransmitter production" },
       { name: "Vitamin B12", note: "Red blood cell formation" },
     ],
@@ -63,16 +64,21 @@ const groups: IngredientGroup[] = [
     dose: "L-Glutamine + L-Alanine",
     icon: <AminoIcon />,
     items: [
-      { name: "L-Glutamine", note: "Gut health & immune function" },
-      { name: "L-Alanine", note: "Muscle recovery & endurance" },
+      { name: "L-Glutamine", amount: "1,000 mg", note: "Gut health & immune function" },
+      { name: "L-Alanine", amount: "200 mg", note: "Muscle recovery & endurance" },
     ],
   },
 ];
 
 function IngredientPopup({ group, onClose }: { group: IngredientGroup; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
   return (
     <div className="ingredient-popup-overlay" style={{ display: "flex" }} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="ingredient-popup">
+      <div className="ingredient-popup" role="dialog" aria-modal="true" aria-label={group.title}>
         <div className="ingredient-popup__header">
           <div className="ingredient-popup__title-group">
             <div className="ingredient-popup__icon-badge">{group.icon}</div>
@@ -109,13 +115,14 @@ export default function ScienceSection() {
 
   return (
     <>
-      <section className="science" id="science" aria-label="The science behind Atlas Hydration">
+      <section className={`science ${styles.science}`} id="science" aria-label="The science behind Atlas Hydration">
         <div className="container">
           <div className="science__layout">
             <div className="science__left">
-              <h2 className="science__heading">Hydration,<br />Designed with Purpose</h2>
+              <p className={styles.kicker}><span /> The Grapefruit formula</p>
+              <h2 className="science__heading">Hydration,<br />designed with purpose.</h2>
               <p className="science__desc">
-                Explore the roles of electrolytes, vitamins, and amino acids. Check the final Grapefruit label for the exact serving amounts.
+                600 mg sodium, 500 mg potassium, and 200 mg magnesium in every Grapefruit Zest stick. Zero sugar. 20 calories.
               </p>
               <div className="science__badges">
                 <div className="science__badge">
@@ -140,15 +147,15 @@ export default function ScienceSection() {
                 <span>Made in USA</span>
               </div>
             </div>
-            <div className="science__right">
+            <div className={`science__right ${styles.rows}`}>
               {groups.map((group, i) => (
-                <div className="science__accordion" key={group.title} onClick={() => setActivePopup(i)}>
+                <button type="button" className={`science__accordion ${styles.row}`} key={group.title} aria-haspopup="dialog" onClick={() => setActivePopup(i)}>
                   <div className="science__accordion-header">
                     <div className="science__accordion-dose">{group.dose}</div>
                     <span className="science__accordion-title">{group.title}</span>
-                    <span className="science__accordion-toggle">Show Me More</span>
+                    <span className={styles.expand} aria-hidden="true">↗</span>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           </div>

@@ -22,6 +22,12 @@ interface Announcement {
 
 const ANNOUNCEMENTS: Announcement[] = [
   {
+    lead: "Grapefruit Zest just dropped",
+    detail: "Shop now",
+    short: "Grapefruit Zest just dropped. Shop now.",
+    href: "/products/grapefruit",
+  },
+  {
     lead: "Free shipping",
     detail: `on eligible orders $${FREE_SHIPPING_THRESHOLD} and up`,
     short: `Free shipping $${FREE_SHIPPING_THRESHOLD}+`,
@@ -50,12 +56,6 @@ const ANNOUNCEMENTS: Announcement[] = [
     detail: "Not happy? Contact us within 30 days for a full refund or exchange",
     short: "30-day satisfaction guarantee",
     href: "/shipping",
-  },
-  {
-    lead: "New flavor",
-    detail: "Get notified when Grapefruit is available",
-    short: "Grapefruit: get notified",
-    href: "/#grapefruit-waitlist",
   },
   {
     lead: "New",

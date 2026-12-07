@@ -1,0 +1,52 @@
+.science {
+  background: radial-gradient(ellipse at 21% 24%, #faf1ec 0%, #f7f6f3 49%, #f1efeb 100%);
+}
+.kicker {
+  color: #7d4d44;
+  font-size: .68rem;
+  font-weight: 650;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin: 0 0 1rem;
+}
+.kicker span { display: inline-block; background: #a85a4c; border-radius: 50%; width: .4rem; height: .4rem; margin: 0 .4rem .12rem 0; }
+.rows { display: grid; gap: .65rem; }
+.row {
+  width: 100%;
+  font: inherit;
+  color: #f9f6f1;
+  text-align: left;
+  background: #25221f;
+  border: 1px solid #3b332e;
+  border-radius: 13px;
+  box-shadow: 0 4px 16px #2618110d;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background .25s, box-shadow .35s;
+}
+.row:focus-visible { outline: 2px solid #974d40; outline-offset: 3px; }
+.expand {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff12;
+  color: #f1cfc4;
+  font-size: .85rem;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background .25s;
+}
+@media (hover: hover) {
+  .row:hover { transform: translateY(-3px); box-shadow: 0 10px 24px #2618112b; background: #342822; }
+  .row:hover .expand { transform: translate(2px,-2px); background: #ffffff24; }
+}
+@supports (animation-timeline: view()) {
+  .row { animation: rise-in .7s both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+  .row:nth-child(2) { animation-range: entry 5% cover 29%; }
+  .row:nth-child(3) { animation-range: entry 10% cover 34%; }
+}
+@keyframes rise-in { from { opacity: .58; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .row, .expand { animation: none; transition: none; transform: none; }
+}
+@media(max-width: 520px) { .row :global(.science__accordion-header) { flex-wrap: wrap; gap: .45rem; } }

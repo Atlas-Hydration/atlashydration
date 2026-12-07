@@ -62,7 +62,7 @@ export const ARTICLES: Article[] = [
         "Weigh yourself before and after a hard session. Each kilogram lost is roughly a liter of fluid, which gives you a rough idea of your sweat rate.",
       ] },
       { type: "p", text: "Those are starting points, not rules. Needs depend on the person, the conditions, and what else you eat." },
-      { type: "callout", title: "Where Atlas fits", text: "Each Atlas Strawberry Lemonade stick contains 600 mg of sodium (26% of the Daily Value), 500 mg of potassium, and 200 mg of magnesium, with 0 g sugar and 25 calories. It is meant to be mixed into water around training, travel, and hot days. If you are on a sodium-restricted diet or have high blood pressure, or kidney or heart conditions, check with your clinician first." },
+      { type: "callout", title: "Where Atlas fits", text: "Each Atlas Grapefruit Zest stick contains 600 mg of sodium (26% of the Daily Value), 500 mg of potassium, and 200 mg of magnesium, with 0 g sugar and 20 calories. It is meant to be mixed into water around training, travel, and hot days. If you are on a sodium-restricted diet or have high blood pressure, or kidney or heart conditions, check with your clinician first." },
     ],
     sources: [
       "Baker LB. Sweating rate and sweat sodium concentration in athletes: a review of methodology and intra/interindividual variability. Sports Medicine. 2017;47(Suppl 1):111-128.",
@@ -96,7 +96,7 @@ export const ARTICLES: Article[] = [
       { type: "p", text: "The everyday evidence for athletes drinking an electrolyte mix is more limited than the laboratory mechanism suggests, so we treat this as a reasonable design choice rather than a guaranteed benefit." },
       { type: "h2", text: "Why we include them" },
       { type: "p", text: "We include 1,000 mg of L-glutamine and 200 mg of L-alanine in each stick because they fit a formula meant for use around training and travel, they add no sugar, and the amounts are printed on the label so you can judge for yourself." },
-      { type: "callout", title: "Where Atlas fits", text: "Atlas Strawberry Lemonade provides 1,000 mg of L-Glutamine and 200 mg of L-Alanine per stick, alongside sodium, potassium, magnesium, vitamin C, and B vitamins." },
+      { type: "callout", title: "Where Atlas fits", text: "Atlas Grapefruit Zest provides 1,000 mg of L-Glutamine and 200 mg of L-Alanine per stick, alongside sodium, potassium, magnesium, vitamin C, and B vitamins." },
     ],
     sources: [
       "Gleeson M. Dosing and efficacy of glutamine supplementation in human exercise and sport training. Journal of Nutrition. 2008;138(10):2045S-2049S.",
@@ -117,7 +117,7 @@ export const ARTICLES: Article[] = [
       "Very large amounts can upset digestion in some people, so the dose matters.",
     ],
     body: [
-      { type: "p", text: "When people hear \"zero sugar\", they often assume the sweetness comes from artificial chemicals. Atlas uses two sweeteners: stevia leaf extract and allulose. Stevia is familiar. Allulose is the one people ask about." },
+      { type: "p", text: "When people hear \"zero sugar\", they often assume the sweetness comes from artificial chemicals. Some drink mixes use stevia leaf extract and allulose. Stevia is familiar. Allulose is the one people ask about." },
       { type: "h2", text: "What allulose is" },
       { type: "p", text: "Allulose, also called psicose, is a simple sugar with the same chemical formula as fructose, arranged differently. It occurs naturally in small amounts in foods such as figs, raisins, and wheat, and is produced commercially by converting fructose with enzymes. It is roughly 70 percent as sweet as table sugar with a similar taste and texture, which is why formulators use it to keep zero-sugar products from tasting thin." },
       { type: "h2", text: "Why it has so few calories" },
@@ -128,7 +128,7 @@ export const ARTICLES: Article[] = [
       { type: "p", text: "In human studies, allulose has had little effect on blood glucose or insulin in healthy adults, which is a reason it is popular in low-sugar products. Tolerance is the main caveat. Amounts much larger than a flavored drink mix provides can cause bloating, gas, or loose stools in some people, and sensitivity varies. If you manage diabetes, ask your clinician how a new sweetener fits your plan." },
       { type: "h2", text: "Why pair it with stevia" },
       { type: "p", text: "Stevia leaf extract is intensely sweet in tiny amounts but can leave a lingering aftertaste on its own. Allulose rounds out the flavor and adds body, which is a common reason formulators combine the two." },
-      { type: "callout", title: "Where Atlas fits", text: "Atlas is sweetened with stevia leaf and allulose, with 0 g of sugar and 25 calories per stick." },
+      { type: "callout", title: "Where Atlas fits", text: "Atlas Grapefruit Zest does not list allulose or stevia on its printed ingredient panel. Check the ingredient list for the flavor you buy." },
     ],
     sources: [
       "U.S. Food and Drug Administration. The Declaration of Allulose and Calories from Allulose on Nutrition and Supplement Facts Labels: Guidance for Industry. 2020.",
@@ -271,7 +271,7 @@ export const ARTICLES: Article[] = [
         "Sugar and calories per serving.",
         "Third-party testing, if the brand claims it.",
       ] },
-      { type: "callout", title: "Where Atlas fits", text: "Each Atlas Strawberry Lemonade stick lists sodium 600 mg (26% DV), potassium 500 mg (11% DV), and magnesium 200 mg (48% DV) on its Supplement Facts label, with 0 g sugar. Check with your clinician before adding potassium or magnesium if you have kidney disease or take prescription medication." },
+      { type: "callout", title: "Where Atlas fits", text: "Each Atlas Grapefruit Zest stick lists sodium 600 mg (26% DV), potassium 500 mg (11% DV), and magnesium 200 mg (48% DV) on its Supplement Facts label, with 0 g sugar. Check with your clinician before adding potassium or magnesium if you have kidney disease or take prescription medication." },
     ],
     sources: [
       "U.S. Department of Agriculture and U.S. Department of Health and Human Services. Dietary Guidelines for Americans, 2020-2025.",
@@ -309,7 +309,7 @@ export const ARTICLES: Article[] = [
       { type: "p", text: "Phrases such as third-party tested and made in the USA are common. Look for specifics: who tested, for what, and whether the results are available. A brand that can show the detail is easier to trust." },
       { type: "h2", text: "A note on vitamins and amino acids" },
       { type: "p", text: "Many mixes add B vitamins, vitamin C, and amino acids. They are not electrolytes, and the amount matters. Check the milligrams and the Daily Value percentage and decide whether they matter to you." },
-      { type: "callout", title: "Where Atlas fits", text: "Every ingredient on the Atlas Supplement Facts panel is listed with its amount per stick: sodium 600 mg, potassium 500 mg, magnesium 200 mg, vitamin C 90 mg, B vitamins, L-Glutamine 1,000 mg, and L-Alanine 200 mg. Each stick has 0 g sugar, 6 g total carbohydrate, and 25 calories." },
+      { type: "callout", title: "Where Atlas fits", text: "Every ingredient on the Atlas Supplement Facts panel is listed with its amount per stick: sodium 600 mg, potassium 500 mg, magnesium 200 mg, vitamin C 90 mg, B vitamins, L-Glutamine 1,000 mg, and L-Alanine 200 mg. Each stick has 0 g sugar, 5 g total carbohydrate, and 20 calories." },
     ],
     sources: [
       "U.S. Food and Drug Administration. How to Understand and Use the Nutrition Facts Label.",
@@ -346,7 +346,7 @@ export const ARTICLES: Article[] = [
       ] },
       { type: "h2", text: "What not to expect" },
       { type: "p", text: "No drink makes up for fatigue, heat you are not used to, or too little sleep. Electrolytes replace what sweat removes. They do not replace fitness or rest." },
-      { type: "callout", title: "Where Atlas fits", text: "One Atlas stick in a water bottle gives you 600 mg of sodium, 500 mg of potassium, and 200 mg of magnesium with 0 g sugar and 25 calories. It is meant for longer or hotter sessions. For a short, easy hit, water is enough." },
+      { type: "callout", title: "Where Atlas fits", text: "One Atlas Grapefruit Zest stick in a water bottle gives you 600 mg of sodium, 500 mg of potassium, and 200 mg of magnesium with 0 g sugar and 20 calories. It is meant for longer or hotter sessions. For a short, easy hit, water is enough." },
     ],
     sources: [
       "Bergeron MF. Heat cramps: fluid and electrolyte challenges during tennis in the heat. Journal of Science and Medicine in Sport. 2003;6(1):19-27.",

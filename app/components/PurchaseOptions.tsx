@@ -104,6 +104,7 @@ export default function PurchaseOptions({
           type="button"
           role="radio"
           aria-checked={isSubscribing}
+          disabled={slug === "grapefruit"}
           className={`po-option${isSubscribing ? " po-option--active" : ""}`}
           onClick={chooseSubscribe}
         >
@@ -111,7 +112,7 @@ export default function PurchaseOptions({
           <span className="po-option__body">
             <span className="po-option__step">Subscribe</span>
             <span className="po-option__title">Subscribe &amp; Save 20%</span>
-            <span className="po-option__sub">{money(subscribePrice)} per pouch · <strong className="po-option__ship">free shipping</strong></span>
+            <span className="po-option__sub">{slug === "grapefruit" ? "Not available for this flavor yet" : <>{money(subscribePrice)} per pouch · <strong className="po-option__ship">free shipping</strong></>}</span>
           </span>
           <span className="po-option__price">
             {money(subscribePrice)}

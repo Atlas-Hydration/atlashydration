@@ -55,7 +55,7 @@ export function PurchaseSelectionProvider({ children }: { children: ReactNode })
 
   const setFlavor = useCallback((next: PurchaseFlavor) => {
     updateFlavor(next);
-    setPurchaseType(isBlackFridayProduct(next) ? "onetime" : "subscribe");
+    setPurchaseType(isBlackFridayProduct(next) || next === "grapefruit" ? "onetime" : "subscribe");
     setQty(1);
     setCustomQtyOpen(false);
     setAddBottle(false);
@@ -63,7 +63,7 @@ export function PurchaseSelectionProvider({ children }: { children: ReactNode })
   const isSale = isBlackFridayProduct(flavor);
   const isStarter = STARTER_OFFER_LIVE && flavor === "strawberry-lemonade" && purchaseType === "starter";
   const product = PRODUCTS[flavor];
-  const isPreorder = flavor === "grapefruit";
+  const isPreorder = false;
   const isSubscribing = purchaseType === "subscribe";
 
   // The multi-pouch discount only applies to one-time purchases; a subscription

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   ...(process.env.NEXT_PUBLIC_ATLAS_REVIEW === "1" ? { robots: { index: false, follow: false } } : {}),
   title: "Atlas Hydration | Premium Electrolyte Drink Mix",
   description:
-    "Zero sugar, 1,769mg electrolytes, B vitamins, and amino acids. Premium hydration for peak performance.",
+    "Explore Atlas Grapefruit Zest, a zero-sugar electrolyte drink mix with 16 sticks per pouch.",
   openGraph: {
     type: "website",
     siteName: SITE_NAME,

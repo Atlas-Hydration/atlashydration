@@ -8,7 +8,7 @@ const flavors = [
     key: "grapefruit",
     product: "grapefruit" as const,
     name: "Grapefruit",
-    thumb: "/images/products/grapefruit/grapefruit-production-pouch.png",
+    thumb: "/images/products/grapefruit/atlas-grapefruit-limestone-customer.jpg",
   },
 ];
 
@@ -16,7 +16,7 @@ export default function StickyBuyBar() {
   const [visible, setVisible] = useState(false);
   // Flavor, offer, quantity, plan and bottle all come from the main buy box, so
   // this bar adds exactly what is selected there.
-  const { flavor: selectedFlavor, setFlavor } = usePurchaseSelection();
+  const { flavor: selectedFlavor, setFlavor, total, offerLabel, addSelectionToCart } = usePurchaseSelection();
   const activeFlavor = Math.max(0, flavors.findIndex((f) => f.product === selectedFlavor));
   const flavor = flavors[activeFlavor];
 
@@ -57,7 +57,7 @@ export default function StickyBuyBar() {
           />
           <div className="sticky-buy__info">
             <span className="sticky-buy__name">{flavor.name}</span>
-            <span className="sticky-buy__price">Coming soon</span>
+            <span className="sticky-buy__price">${total.toFixed(2)} · {offerLabel}</span>
           </div>
           <div className="sticky-buy__flavors">
             {flavors.map((f, i) => (
@@ -70,7 +70,7 @@ export default function StickyBuyBar() {
             ))}
           </div>
         </div>
-        <a className="sticky-buy__btn" href="#grapefruit-waitlist"><span className="sticky-buy__btn-text">Launch updates</span></a>
+        <button className="sticky-buy__btn" type="button" onClick={() => void addSelectionToCart()}><span className="sticky-buy__btn-text">Add to cart</span></button>
       </div>
     </div>
   );

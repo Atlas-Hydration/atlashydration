@@ -24,8 +24,8 @@ export default async function CartPermalinkPage({
   const { permalink } = await params;
   let decoded = "";
   try { decoded = decodeURIComponent(permalink); } catch { /* invalid link */ }
-  const bottle = PRODUCTS.bottle.variantId.split("/").pop();
-  if (!new RegExp(`^${bottle}:[1-9][0-9]{0,2}$`).test(decoded)) redirect("/#grapefruit-waitlist");
+  const allowed = [PRODUCTS.bottle, PRODUCTS.grapefruit].map(p => p.variantId.split("/").pop());
+  if (!decoded.split(",").every(line => allowed.includes(line.split(":")[0]) && /^[0-9]+:[1-9][0-9]{0,2}$/.test(line))) redirect("/#products");
   return (
     <Suspense fallback={null}>
       <CartPermalinkClient permalink={permalink} />
