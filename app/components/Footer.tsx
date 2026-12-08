@@ -61,6 +61,7 @@ export default function Footer() {
             <nav aria-label="Support links">
               <a href="mailto:support@atlas-hydration.com">Support</a>
               <Link href="/#products">Shop</Link>
+              <Link href="/products/strawberry-lemonade">Strawberry Lemonade</Link>
               <Link href="/#founder">About Us</Link>
               <Link href="/#faq">
                 Product information
