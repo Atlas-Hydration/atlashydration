@@ -1,5 +1,5 @@
 .image { object-fit: contain; background: #f8f4f2; }
-.thumbnails { display: flex; }
+.thumbnails { display: flex; max-width: 248px; margin-inline: auto; }
 .thumbnails button { min-width: 44px; min-height: 44px; }
 .thumbnails button:focus-visible { outline: 2px solid #4e292f; outline-offset: 2px; }
 .screenReader {
@@ -31,3 +31,10 @@
 .selectors button:hover { border-color: #9b8c84; }
 .selectors button[aria-pressed="true"] { border-color: #403936; background: #f5efe9; color: #211b18; }
 .selectors button:focus-visible { outline: 2px solid #315b42; outline-offset: 2px; }
+
+.mobileSelectors { display: none; }
+@media (max-width: 767px) {
+  .desktopSelectors { display: none; }
+  .mobileSelectors { display: block; }
+  .mobileSelectors .selectors { margin: 0 auto 14px; }
+}

@@ -69,10 +69,18 @@ export default function FeaturedProduct() {
 
   const translateX = -currentSlide * 100 + (isDragging ? (dragOffset / (galleryRef.current?.offsetWidth || 375)) * 100 : 0);
 
+  const selectors = (
+    <div className={flavorStyles.selectors} role="group" aria-label="Choose your flavor">
+      <button type="button" aria-pressed={!strawberry} onClick={() => { if (strawberry) setFlavor("grapefruit"); }}>Grapefruit</button>
+      <button type="button" aria-pressed={strawberry} onClick={() => { if (!strawberry) setFlavor("strawberry-lemonade"); }}>Strawberry Lemonade</button>
+    </div>
+  );
+
   return (
     <section className="featured-product" id="products" aria-label="Featured Product">
       <span id="closeout-bundles" aria-hidden="true" />
       <div className="container">
+        <div className={flavorStyles.mobileSelectors}>{selectors}</div>
         <div className="featured-product__grid">
           {/* Gallery */}
           <div className="featured-product__image">
@@ -142,10 +150,7 @@ export default function FeaturedProduct() {
 
           {/* Info */}
           <div className="featured-product__info">
-            <div className={flavorStyles.selectors} role="group" aria-label="Choose your flavor">
-              <button type="button" aria-pressed={!strawberry} onClick={() => { if (strawberry) setFlavor("grapefruit"); }}>Grapefruit</button>
-              <button type="button" aria-pressed={strawberry} onClick={() => { if (!strawberry) setFlavor("strawberry-lemonade"); }}>Strawberry Lemonade</button>
-            </div>
+            <div className={flavorStyles.desktopSelectors}>{selectors}</div>
             {strawberry ? <>
               <p className="featured-product__eyebrow">Daily Hydration</p>
               <h2 className="featured-product__title">Strawberry Lemonade<br />Electrolyte Mix</h2>
