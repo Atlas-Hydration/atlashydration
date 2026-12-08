@@ -33,6 +33,8 @@ export default function StickyBuyBar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  if (selectedFlavor === "strawberry-lemonade") return null;
+
   return (
     <div className={`sticky-buy sticky-buy--${flavor.key}${visible ? " visible" : ""}`} id="stickyBuy">
       <svg className="sticky-buy__wave" viewBox="0 0 1200 24" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">

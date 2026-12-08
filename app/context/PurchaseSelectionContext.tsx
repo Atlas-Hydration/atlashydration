@@ -85,6 +85,7 @@ export function PurchaseSelectionProvider({ children }: { children: ReactNode })
     : `${pouches}${bottleIncluded ? " + bottle" : ""}`;
 
   const addSelectionToCart = useCallback(async () => {
+    if (flavor === "strawberry-lemonade") return;
     if (process.env.NEXT_PUBLIC_ATLAS_REVIEW === "1") return;
     if (isSale) { openBlackFridayCheckout(); return; }
     if (isStarter) { addToCart("atlas-starter-kit", 1); return; }

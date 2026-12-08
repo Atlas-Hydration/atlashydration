@@ -21,3 +21,13 @@
 }
 .flavorLink:hover { background: #193226; color: #fff; }
 .flavorLink:focus-visible { outline: 2px solid #315b42; outline-offset: 3px; }
+
+.selectors { display: grid; grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); gap: 7px; margin-bottom: 22px; max-width: 390px; }
+.selectors button {
+  min-height: 46px; padding: 8px 9px; border: 1px solid #e7ded9; border-radius: 999px;
+  background: #fff; color: #403936; font: inherit; font-size: clamp(.78rem, 2.8vw, .94rem);
+  font-weight: 600; line-height: 1.15; cursor: pointer;
+}
+.selectors button:hover { border-color: #9b8c84; }
+.selectors button[aria-pressed="true"] { border-color: #403936; background: #f5efe9; color: #211b18; }
+.selectors button:focus-visible { outline: 2px solid #315b42; outline-offset: 2px; }

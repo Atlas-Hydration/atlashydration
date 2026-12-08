@@ -1,7 +1,6 @@
 "use client";
 
 import { usePurchaseSelection } from "@/app/context/PurchaseSelectionContext";
-import { PRODUCTS } from "@/app/data/products";
 
 const CF_BASE = "https://customer-1sijhr9xl3yqixxu.cloudflarestream.com";
 const DESKTOP_ID = "a82a07f888cfed6727a183cab0322ee4";
@@ -12,7 +11,7 @@ const streamParams = (id: string) =>
 
 export default function DarkCta() {
   // Same selection (flavor, offer, quantity, plan, bottle) as the main buy box.
-  const { flavor } = usePurchaseSelection();
+  const { flavor, setFlavor } = usePurchaseSelection();
 
   return (
     <section className="cta-dark cta-dark--video" aria-label="Buy now">
@@ -47,12 +46,12 @@ export default function DarkCta() {
         <div className="cta-dark__inner">
           <h2 className="cta-dark__title">
             Ready to Try<br />
-            <span className="wave-text">{PRODUCTS[flavor].name.replace(" ", "\u00a0")}?</span>
+            <span className="wave-text">Grapefruit?</span>
           </h2>
           <p className="cta-dark__text">
             A clean, refreshing twist on daily hydration.
           </p>
-          <a className="cta-dark__btn" href="#products">Shop Grapefruit</a>
+          <a className="cta-dark__btn" href="#products" onClick={() => { if (flavor !== "grapefruit") setFlavor("grapefruit"); }}>Shop Grapefruit</a>
         </div>
       </div>
     </section>

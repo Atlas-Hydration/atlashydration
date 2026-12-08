@@ -5,7 +5,9 @@ import { PRODUCTS } from "@/app/data/products";
 import { resizeShopify, shopifySrcSet } from "@/app/lib/images";
 import styles from "./StrawberryProduct.module.css";
 
-const images = PRODUCTS["strawberry-lemonade"].images;
+// Use original product photographs, not older promotional graphics with legacy claims.
+const strawberryImages = PRODUCTS["strawberry-lemonade"].images;
+const images = [strawberryImages[0], strawberryImages[2]];
 export default function StrawberryGallery() {
   const [selected, setSelected] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);

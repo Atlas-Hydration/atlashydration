@@ -2,6 +2,8 @@
 
 import { useState, useRef, useCallback } from "react";
 import { usePurchaseSelection } from "@/app/context/PurchaseSelectionContext";
+import StrawberryGallery from "@/app/components/StrawberryGallery";
+import flavorStyles from "@/app/components/StrawberryProduct.module.css";
 import PurchaseOptions from "@/app/components/PurchaseOptions";
 import buyStyles from "@/app/components/GrapefruitPurchase.module.css";
 import GrapefruitStarterPack from "./GrapefruitStarterPack";
@@ -20,12 +22,13 @@ export default function FeaturedProduct() {
   // The selection lives in PurchaseSelectionContext so the sticky bar and the
   // bottom Order button add exactly what is selected here.
   const {
-    purchaseType, setPurchaseType, addSelectionToCart,
+    flavor, setFlavor, purchaseType, setPurchaseType, addSelectionToCart,
     frequency, setFrequency,
     qty, setQty,
     customQtyOpen, setCustomQtyOpen,
     addBottle, setAddBottle,
   } = usePurchaseSelection();
+  const strawberry = flavor === "strawberry-lemonade";
   const dragStartX = useRef(0);
   const galleryRef = useRef<HTMLDivElement>(null);
 
@@ -73,7 +76,7 @@ export default function FeaturedProduct() {
         <div className="featured-product__grid">
           {/* Gallery */}
           <div className="featured-product__image">
-            <div className="fp-gallery">
+            {strawberry ? <StrawberryGallery /> : <div className="fp-gallery">
               <div
                 className="fp-gallery__main"
                 ref={galleryRef}
@@ -134,11 +137,24 @@ export default function FeaturedProduct() {
                 ))}
               </div>
               {currentSlide === 3 && <p className="fp-gallery__label-note" style={{marginTop:12, fontSize:".94rem", lineHeight:1.45, color:"#514944"}}><a style={{textDecoration:"underline", color:"inherit"}} href="/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg">View the printed label</a></p>}
-            </div>
+            </div>}
           </div>
 
           {/* Info */}
           <div className="featured-product__info">
+            <div className={flavorStyles.selectors} role="group" aria-label="Choose your flavor">
+              <button type="button" aria-pressed={!strawberry} onClick={() => { if (strawberry) setFlavor("grapefruit"); }}>Grapefruit</button>
+              <button type="button" aria-pressed={strawberry} onClick={() => { if (!strawberry) setFlavor("strawberry-lemonade"); }}>Strawberry Lemonade</button>
+            </div>
+            {strawberry ? <>
+              <p className="featured-product__eyebrow">Daily Hydration</p>
+              <h2 className="featured-product__title">Strawberry Lemonade<br />Electrolyte Mix</h2>
+              <p className="featured-product__subtitle">Strawberry meets classic lemonade in a zero-sugar electrolyte mix. 16 sticks per pouch.</p>
+              <div className={flavorStyles.status} role="status">
+                <strong>Out of stock</strong>
+                <p>Strawberry Lemonade isn’t available to order online right now.</p>
+              </div>
+            </> : <>
             <p className="featured-product__eyebrow">New flavor</p>
             <h2 className="featured-product__title">Grapefruit<br />Electrolyte Mix</h2>
             <p className="featured-product__subtitle">A clean, refreshing twist on daily hydration. 16 sticks per pouch.</p>
@@ -166,6 +182,7 @@ export default function FeaturedProduct() {
               </button>
             </div>
             <GrapefruitStarterPack />
+            </>}
           </div>
         </div>
       </div>
