@@ -1,5 +1,6 @@
 import { FREE_SHIPPING_THRESHOLD } from "@/app/data/formula";
 import HeroVideo from "@/app/components/home/HeroVideo";
+import styles from "./HomeDetails.module.css";
 
 const CF_BASE = "https://customer-1sijhr9xl3yqixxu.cloudflarestream.com";
 const DESKTOP_ID = "a82a07f888cfed6727a183cab0322ee4";
@@ -32,7 +33,7 @@ export default function HeroSection() {
       <div className="hero__content">
         <h1 className="hero__title">Daily performance hydration.</h1>
         <p className="hero__stat">A clean, refreshing twist on daily hydration.</p>
-        <a href="#products" className="btn btn--hero">
+        <a href="#products" className={styles.explore}>
           Explore Grapefruit
         </a>
         <ul className="hero__trust" aria-label="Atlas at a glance">

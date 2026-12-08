@@ -1,29 +1,49 @@
-import { FREE_SHIPPING_THRESHOLD } from "@/app/data/formula";
+"use client";
 
-const items = [
-  "Grapefruit", "Electrolyte drink mix", "16 sticks per pouch",
-  "Made for cold water", "Atlas Performance Bottle",
-  `Free standard shipping on $${FREE_SHIPPING_THRESHOLD}+`,
-  "30-day satisfaction guarantee",
+import { useState } from "react";
+import styles from "./HomeDetails.module.css";
+
+const highlights = [
+  { title: "Meet Grapefruit Zest", detail: "Bright citrus for your daily water." },
+  { title: "1,300 mg electrolytes per stick", detail: "Sodium, potassium and magnesium." },
+  { title: "Zero sugar", detail: "16 individually wrapped sticks per pouch." },
+  { title: "20% off with Subscribe & Save", detail: "Free shipping on subscription orders." },
 ];
 
-function ItemList({ hidden }: { hidden?: boolean }) {
+function HighlightList({ duplicate = false }: { duplicate?: boolean }) {
   return (
-    <ul className="proof-strip__list" aria-hidden={hidden || undefined}>
-      {items.map((item) => (
-        <li className="proof-strip__item" key={item}>{item}</li>
+    <ul className={styles.highlights} aria-hidden={duplicate || undefined}>
+      {highlights.map(({ title, detail }) => (
+        <li className={styles.highlight} key={title}>
+          <strong>{title}</strong>
+          <span>{detail}</span>
+        </li>
       ))}
     </ul>
   );
 }
 
 export default function ProofStrip() {
+  const [paused, setPaused] = useState(false);
+
   return (
-    <div className="proof-strip" aria-label="Atlas at a glance">
-      <div className="proof-strip__track">
-        <ItemList />
-        <ItemList hidden />
+    <section className={styles.strip} aria-label="Grapefruit at a glance" data-paused={paused}>
+      <div className={styles.stripInner}>
+        <div className={styles.window}>
+          <div className={styles.track}>
+            <HighlightList />
+            <HighlightList duplicate />
+          </div>
+        </div>
+        <button
+          className={styles.pause}
+          type="button"
+          aria-label={paused ? "Resume banner motion" : "Pause banner motion"}
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? "Resume" : "Pause"}
+        </button>
       </div>
-    </div>
+    </section>
   );
 }

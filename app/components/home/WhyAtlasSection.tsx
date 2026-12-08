@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./HomeDetails.module.css";
 
 const specs = [
   {
@@ -51,7 +52,9 @@ export default function WhyAtlasSection() {
                 </li>
               ))}
             </ul>
-            <Link href="/#products" className="btn btn--dark btn--lg">Explore Grapefruit</Link>
+            <Link href="/#products" className={`${styles.explore} ${styles.exploreSecondary}`}>
+              Explore Grapefruit
+            </Link>
           </div>
 
           <ul className="built__list">
