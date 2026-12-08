@@ -22,7 +22,7 @@ export default function FeaturedProduct() {
   const {
     purchaseType, setPurchaseType, addSelectionToCart,
     frequency, setFrequency,
-    qty, setQty, total,
+    qty, setQty,
     customQtyOpen, setCustomQtyOpen,
     addBottle, setAddBottle,
   } = usePurchaseSelection();
@@ -156,15 +156,15 @@ export default function FeaturedProduct() {
               onAddBottleChange={setAddBottle}
             />
 
-            <div style={{ marginTop: 16 }}>
+            <div className={buyStyles.actionRow}>
+              <span className={buyStyles.selectionSummary}>
+                {qty} {qty === 1 ? "pouch" : "pouches"}
+                {purchaseType === "subscribe" ? ` · Every ${frequency} weeks` : " · One-time"}
+              </span>
               <button type="button" className={buyStyles.addButton} onClick={() => void addSelectionToCart()}>
-                <span>{purchaseType === "subscribe" ? "Add subscription to cart" : "Add to cart"}</span>
-                <strong>${total.toFixed(2)}</strong>
+                {purchaseType === "subscribe" ? "Add subscription to cart" : "Add to cart"}
               </button>
             </div>
-            <ul className="trust-row" aria-label="Purchase information">
-              <li>16 sticks per pouch</li>
-            </ul>
             <GrapefruitStarterPack />
           </div>
         </div>

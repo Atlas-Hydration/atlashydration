@@ -1,60 +1,65 @@
 .tryCard {
-  border: 1px solid #e5ded6;
-  border-radius: 18px;
-  background: #fcfaf7;
-  color: #292620;
+  border: 1px solid #e6e4de;
+  border-radius: 16px;
+  background: #fff;
+  color: #252722;
 }
-.tryCard[data-active="true"] { border-color: #69836f; box-shadow: 0 0 0 1px #69836f; }
+.tryCard[data-active="true"] { border-color: #98aa9a; background: #fafbf8; }
 .tryHeader {
-  display: flex; align-items: center; gap: 12px; text-align: left;
-  width: 100%; padding: 15px 15px 13px; border: 0; border-radius: 17px 17px 0 0;
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  width: 100%; padding: 13px 14px 11px; min-height: 48px; border: 0; border-radius: 15px 15px 0 0;
   background: transparent; color: inherit; cursor: pointer; font: inherit;
 }
+.tryHeader :global(.po-option__radio) { width: 16px; height: 16px; }
 .tryCard[data-active="true"] :global(.po-option__radio) {
-  border-color: #39634a; background: #39634a; box-shadow: inset 0 0 0 3px #fcfaf7;
+  border-color: #486c53; background: #486c53; box-shadow: inset 0 0 0 3px #fafbf8;
 }
-.tryCopy { display: grid; gap: 2px; min-width: 0; }
-.tryCopy strong { font-size: 1.18rem; letter-spacing: -.035em; line-height: 1.1; }
-.tryCopy span { font-size: .82rem; color: #615a52; }
-.tryPrice { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 1.28rem; letter-spacing: -.045em; }
-.tryBody { padding: 0 14px 14px; }
-.presetGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.tryCopy { min-width: 0; }
+.tryCopy strong { font-size: 1.03rem; font-weight: 665; letter-spacing: -.024em; line-height: 1.16; }
+.tryPrice { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 1.14rem; letter-spacing: -.035em; }
+.tryBody { padding: 0 13px 11px; }
+.presetGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
 .presetGrid button {
   display: grid; place-content: center; justify-items: center; gap: 4px; min-width: 0;
-  padding: 8px 3px; min-height: 59px; border: 1px solid #e2d9cf; border-radius: 11px;
-  background: #fff; color: #362d27; font: inherit; line-height: 1; cursor: pointer;
+  padding: 7px 3px; min-height: 50px; border: 1px solid #dfE4dc; border-radius: 9px;
+  background: #fff; color: #343832; font: inherit; line-height: 1; cursor: pointer;
 }
-.presetGrid strong { font-size: .98rem; font-weight: 680; font-variant-numeric: tabular-nums; }
-.presetLabel { font-size: .77rem; white-space: nowrap; }
+.presetGrid strong { font-size: .9rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+.presetLabel { font-size: .76rem; white-space: nowrap; }
 .presetPerk { color: #345a41; font-size: .68rem; font-weight: 650; }
-.presetGrid button[aria-pressed="true"] .presetPerk { color: #e2f1e6; }
-.presetGrid button:hover { border-color: #69836f; }
-.presetGrid button[aria-pressed="true"] { color: #fff; background: #2c503b; border-color: #2c503b; }
+.presetGrid button:hover { border-color: #809a84; }
+.presetGrid button[aria-pressed="true"] { color: #203f2d; background: #eaf1e9; border-color: #789480; }
 .tryCard button:focus-visible, .addButton:focus-visible { outline: 2px solid #315b42; outline-offset: 2px; }
+.quantityFoot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; margin-top: 9px; }
 .custom {
-  display: flex; justify-content: center; align-items: center;
-  gap: 12px; margin-top: 8px; text-align: center; font-size: .88rem; 
+  display: inline-grid; grid-template-columns: 44px minmax(23px,auto) 44px; align-items: center;
+  overflow: hidden; border: 1px solid #e1e3dc; border-radius: 999px; background: #fff;
+  text-align: center; font-size: .82rem;
 }
 .custom button {
-  min-width: 44px; min-height: 44px; border: 1px solid #d9d3ca; border-radius: 12px;
-  background: #fff; color: #294d38; cursor: pointer; font-size: 1.12rem;
+  min-width: 44px; min-height: 44px; border: 0; background: transparent;
+  color: #294d38; cursor: pointer; font: inherit; font-size: 1.02rem;
 }
+.custom button:not(:disabled):hover { background: #f0f3ed; }
+.custom button:focus-visible { outline-offset: -3px; border-radius: 999px; }
 .custom button:disabled { opacity: .48; cursor: default; }
-.custom output { min-width: 74px; font-variant-numeric: tabular-nums; }
-.rewards { margin-top: 11px; }
-.rewards ul { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; padding: 0; margin: 0; }
-.rewards li { border-radius: 999px; background: #eeeae3; color: #5f5248; padding: 4px 8px; font-size: .73rem; line-height: 1.3; font-weight: 620; }
-.rewards li[data-unlocked="true"] { background: #e0eee2; color: #205036; }
-.rewards p { margin: 6px 0 0; color: #60564d; font-size: .76rem; line-height: 1.35; }
-.addButton {
-  width: 100%; min-height: 55px; padding: 11px 19px; display: flex; align-items: center;
-  justify-content: space-between; gap: 10px; border: 1px solid transparent; border-radius: 999px;
-  background: #233e30; color: #fff; font: inherit; font-weight: 670; letter-spacing: -.012em;
-  line-height: 1.2; box-shadow: 0 4px 12px rgb(29 60 42 / .14); cursor: pointer;
-  transition: background-color 160ms ease, box-shadow 160ms ease;
+.custom output { padding-inline: 3px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.rewards { display: grid; gap: 1px; color: #5c635a; font-size: .74rem; line-height: 1.35; }
+.rewards span[data-unlocked="true"] { color: #2e5940; font-weight: 640; }
+.bottleDetail { margin: 8px 0 0; color: #5c635a; font-size: .74rem; line-height: 1.4; }
+.bottleDetail strong { color: #2e5940; }
+.actionRow {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 7px 12px; margin: 13px 0 0; padding: 10px 0 2px; border-top: 1px solid #ebe9e2;
 }
-.addButton strong { font-size: .95rem; font-variant-numeric: tabular-nums; }
-.addButton:hover { background: #193226; box-shadow: 0 5px 14px rgb(29 60 42 / .21); }
+.selectionSummary { color: #5c635a; font-size: .79rem; line-height: 1.35; }
+.addButton {
+  min-height: 44px; width: fit-content; max-width: 100%; padding: 9px 19px;
+  border: 1px solid transparent; border-radius: 999px; background: #274535; color: #fff;
+  font: inherit; font-size: .87rem; font-weight: 660; letter-spacing: -.012em; line-height: 1.2;
+  cursor: pointer; transition: background-color 160ms ease;
+}
+.addButton:hover { background: #193226; }
 @media (max-width: 400px) {
   .tryHeader { padding-inline: 11px; }
   .tryBody { padding-inline: 10px; }

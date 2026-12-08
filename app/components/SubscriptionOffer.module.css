@@ -42,3 +42,43 @@
 .card button:focus-visible { outline:2px solid #245037; outline-offset:-2px; }
 @media (max-width:400px) { .choice {padding-inline:12px;gap:8px} .delivery {margin-inline:12px} }
 @media (prefers-reduced-motion:reduce) { .card {transition:none} }
+
+/* Grapefruit buy-box: a lighter card and one shared cadence control. */
+.grapefruit {
+  border-color: #e6e4de;
+  border-radius: 16px;
+  background: #fff;
+}
+.grapefruit.selected { background: #fafbf8; border-color: #98aa9a; box-shadow: none; }
+.grapefruit .choice { gap: 10px; padding: 12px 14px 9px; }
+.grapefruit .choice :global(.po-option__radio) { width: 16px; height: 16px; }
+.grapefruit .copy { gap: 4px; }
+.grapefruit .subscribeTitle {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px;
+  font-weight: 665; font-size: 1.03rem; letter-spacing: -.024em; line-height: 1.16;
+}
+.grapefruit .subscribeTitle span {
+  padding: 3px 6px; color: #2e5940; background: #eaf1e9; border-radius: 999px;
+  font-size: .7rem; font-weight: 670; letter-spacing: 0; white-space: nowrap;
+}
+.grapefruit .ship { font-size: .76rem; line-height: 1.35; }
+.grapefruit .ship span { font-weight: 500; color: #5c635a; }
+.grapefruit .prices { gap: 2px; }
+.grapefruit .prices strong { font-size: 1.14rem; letter-spacing: -.035em; }
+.grapefruit .prices del { font-size: .73rem; }
+.grapefruit .delivery {
+  grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 6px 9px;
+  margin: 0 13px; padding: 8px 0 11px; border-color: #ebeae3;
+}
+.grapefruit .frequencyLabel { font-size: .75rem; font-weight: 590; }
+.grapefruit .frequency { gap: 2px; padding: 2px; border-radius: 10px; background: #f2f4ef; }
+.grapefruit .frequency button {
+  min-height: 44px; border: 1px solid transparent; border-radius: 8px; padding: 4px 2px;
+  background: transparent; font-size: .78rem; white-space: nowrap;
+}
+.grapefruit .frequency button[aria-pressed="true"] { background: #fff; color: #254d35; border-color: #b6c8b7; }
+.grapefruit .terms { grid-column: 1 / -1; font-size: .75rem; }
+@media (max-width: 370px) {
+  .grapefruit .choice { padding-inline: 10px; gap: 7px; }
+  .grapefruit .delivery { grid-template-columns: 1fr; margin-inline: 10px; }
+}

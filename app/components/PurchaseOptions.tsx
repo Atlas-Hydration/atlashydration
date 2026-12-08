@@ -110,13 +110,18 @@ export default function PurchaseOptions({
           <span className="po-option__price">{money(singlePrice)}</span>
         </button>}
 
-        <div className={`${styles.card} ${isSubscribing ? styles.selected : ""}`}>
+        <div className={`${styles.card} ${grapefruit ? styles.grapefruit : ""} ${isSubscribing ? styles.selected : ""}`}>
           <button type="button" aria-pressed={isSubscribing} className={styles.choice} onClick={chooseSubscribe}>
             <span className="po-option__radio" aria-hidden="true" />
             <span className={styles.copy}>
-              <span className={styles.saving}>Save {money(singlePrice - subscribePrice)} per pouch</span>
-              <strong>Subscribe &amp; Save 20%</strong>
-              <span className={styles.ship}>Free shipping</span>
+              {grapefruit ? <>
+                <strong className={styles.subscribeTitle}>Subscribe &amp; Save <span>20% off</span></strong>
+                <span className={styles.ship}>Free shipping <span>· Save {money(singlePrice - subscribePrice)} per pouch</span></span>
+              </> : <>
+                <span className={styles.saving}>Save {money(singlePrice - subscribePrice)} per pouch</span>
+                <strong>Subscribe &amp; Save 20%</strong>
+                <span className={styles.ship}>Free shipping</span>
+              </>}
             </span>
             <span className={styles.prices}>
               <strong>{money(subscribePrice)}</strong>

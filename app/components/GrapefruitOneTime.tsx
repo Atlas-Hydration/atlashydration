@@ -27,7 +27,7 @@ export default function GrapefruitOneTime({ active, qty, onPick }: {
         <span className="po-option__radio" aria-hidden="true" />
         <span className={styles.tryCopy}>
           <strong>One-time purchase</strong>
-          <span>Choose your pouches</span>
+
         </span>
         <strong className={styles.tryPrice}>{money(total)}</strong>
       </button>
@@ -36,9 +36,11 @@ export default function GrapefruitOneTime({ active, qty, onPick }: {
           {presetPouches.map((count) => {
             const perk = BOTTLE_DISCOUNT_LIVE && count === BOTTLE_HALF_OFF_THRESHOLD ? "Bottle 50% off"
               : BOTTLE_DISCOUNT_LIVE && count === BOTTLE_FREE_THRESHOLD ? "Free bottle" : null;
+            const label = `${count} ${count === 1 ? "pouch" : "pouches"}`;
             return (
-              <button key={count} type="button" aria-pressed={active && selected === count} onClick={() => onPick(count)}>
-                <span className={styles.presetLabel}><strong>{count}</strong> {count === 1 ? "pouch" : "pouches"}</span>
+              <button key={count} type="button" aria-label={perk ? `${label}, ${perk}` : label}
+                aria-pressed={active && selected === count} onClick={() => onPick(count)}>
+                <span className={styles.presetLabel}><strong>{count}</strong>{" "}{count === 1 ? "pouch" : "pouches"}</span>
                 {perk && <span className={styles.presetPerk}>{perk}</span>}
               </button>
             );
@@ -46,19 +48,20 @@ export default function GrapefruitOneTime({ active, qty, onPick }: {
         </div>
         {active && (
           <>
-            <div className={styles.custom} role="group" aria-label="Adjust one-time pouch quantity">
-              <button type="button" aria-label="Decrease pouch quantity" disabled={qty <= 1} onClick={() => onPick(qty - 1)}>−</button>
-              <output aria-live="polite">{qty} {qty === 1 ? "pouch" : "pouches"}</output>
-              <button type="button" aria-label="Increase pouch quantity" disabled={qty >= MAX} onClick={() => onPick(qty + 1)}>+</button>
+            <div className={styles.quantityFoot}>
+              <div className={styles.custom} role="group" aria-label="Adjust one-time pouch quantity">
+                <button type="button" aria-label="Decrease pouch quantity" disabled={qty <= 1} onClick={() => onPick(qty - 1)}>−</button>
+                <output aria-label="Selected pouch quantity" aria-live="polite">{qty}</output>
+                <button type="button" aria-label="Increase pouch quantity" disabled={qty >= MAX} onClick={() => onPick(qty + 1)}>+</button>
+              </div>
+              <div className={styles.rewards} aria-live="polite" aria-atomic="true">
+                <span data-unlocked={freeShipping}>{freeShipping ? "Free shipping" : `${money(SHIPPING_RATE)} shipping`}</span>
+                {savings > 0
+                  ? <span data-unlocked="true">Save {money(savings)} on pouches alone</span>
+                  : selected < MULTI_POUCH_MIN_QTY && <span>Free shipping at 2+</span>}
+              </div>
             </div>
-            <div className={styles.rewards} aria-live="polite" aria-atomic="true">
-              <ul aria-label="One-time purchase rewards">
-                <li data-unlocked={freeShipping}>{freeShipping ? "Free shipping" : `${money(SHIPPING_RATE)} shipping`}</li>
-                {savings > 0 && <li data-unlocked="true">Save {money(savings)} on pouches alone</li>}
-              </ul>
-              {selected < MULTI_POUCH_MIN_QTY && <p>Buy 2+ for pouch savings and free shipping.</p>}
-              {bottleEligible && <p>With the bottle: <strong>{money(withBottle)}</strong>. Add it in cart. Offers don’t stack.</p>}
-            </div>
+            {bottleEligible && <p className={styles.bottleDetail}>With bottle: <strong>{money(withBottle)}</strong> · Add it in cart. Offers don’t stack.</p>}
           </>
         )}
       </div>
