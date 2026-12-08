@@ -1,7 +1,21 @@
-.image { object-fit: contain; background: #f8f4f2; }
-.thumbnails { display: flex; max-width: 248px; margin-inline: auto; }
-.thumbnails button { min-width: 44px; min-height: 44px; }
-.thumbnails button:focus-visible { outline: 2px solid #4e292f; outline-offset: 2px; }
+.gallery { width: 100%; }
+.stage {
+  position: relative; aspect-ratio: 4 / 5; width: 100%; overflow: hidden;
+  border-radius: 9px; background: #f8f4f2; touch-action: pan-y pinch-zoom;
+}
+.image { width: 100%; height: 100%; display: block; object-fit: contain; }
+.thumbnails {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+  gap: 8px; margin: 10px 0 0;
+}
+.thumbnail {
+  width: clamp(44px, 13vw, 56px); aspect-ratio: 4 / 5; padding: 0;
+  overflow: hidden; background: #f8f4f2; cursor: pointer;
+  border: 1px solid #e7ded9; border-radius: 6px;
+}
+.thumbnail img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.thumbnail[aria-pressed="true"] { border-color: #4e292f; }
+.thumbnail:focus-visible { outline: 2px solid #4e292f; outline-offset: 2px; }
 .screenReader {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
