@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./HomeDetails.module.css";
 
 const specs = [
   {
@@ -51,7 +52,10 @@ export default function WhyAtlasSection() {
                 </li>
               ))}
             </ul>
-            <Link href="/#products" className="btn btn--dark btn--lg">Explore Grapefruit</Link>
+            <Link href="/#products" className={`${styles.explore} ${styles.exploreSecondary}`}>
+              Explore Grapefruit
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m-3.5-3.5 3.5 3.5-3.5 3.5" /></svg>
+            </Link>
           </div>
 
           <ul className="built__list">
