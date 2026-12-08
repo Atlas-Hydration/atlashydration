@@ -10,7 +10,7 @@ import styles from "./StrawberryProduct.module.css";
 const images = [
   { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/1_e4b7eae7-01d9-430c-9655-7949d910deb6.jpg?v=1771507844", alt: "Strawberry Lemonade pouch and stick on a stone counter" },
   { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/3_ef424a03-cf99-4791-be11-6c35c35c9a78.jpg?v=1771507844", alt: "Strawberry Lemonade pouch and stick ready to travel" },
-  { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/4_b0347d0a-fc88-4c2b-b4a7-3946604c666e.jpg?v=1771507860", alt: "Close-up of a Strawberry Lemonade stick pack" },
+  { src: "https://cdn.shopify.com/s/files/1/0595/8133/3578/files/6_b41fe7f1-0bca-41d3-8bf7-db4414e95a05.jpg?v=1771507860", alt: "Close-up of a Strawberry Lemonade stick pack" },
 ];
 
 export default function StrawberryGallery() {
