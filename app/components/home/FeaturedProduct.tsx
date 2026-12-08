@@ -30,6 +30,8 @@ export default function FeaturedProduct() {
   } = usePurchaseSelection();
   const strawberry = flavor === "strawberry-lemonade";
   const dragStartX = useRef(0);
+  const mobileGrapefruitButton = useRef<HTMLButtonElement>(null);
+  const desktopGrapefruitButton = useRef<HTMLButtonElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
 
   const goTo = useCallback((idx: number) => {
@@ -69,9 +71,9 @@ export default function FeaturedProduct() {
 
   const translateX = -currentSlide * 100 + (isDragging ? (dragOffset / (galleryRef.current?.offsetWidth || 375)) * 100 : 0);
 
-  const selectors = (
+  const selectors = (mobile: boolean) => (
     <div className={flavorStyles.selectors} role="group" aria-label="Choose your flavor">
-      <button type="button" aria-pressed={!strawberry} onClick={() => { if (strawberry) setFlavor("grapefruit"); }}>Grapefruit</button>
+      <button ref={mobile ? mobileGrapefruitButton : desktopGrapefruitButton} type="button" aria-pressed={!strawberry} onClick={() => { if (strawberry) setFlavor("grapefruit"); }}>Grapefruit</button>
       <button type="button" aria-pressed={strawberry} onClick={() => { if (!strawberry) setFlavor("strawberry-lemonade"); }}>Strawberry Lemonade</button>
     </div>
   );
@@ -80,7 +82,7 @@ export default function FeaturedProduct() {
     <section className="featured-product" id="products" aria-label="Featured Product">
       <span id="closeout-bundles" aria-hidden="true" />
       <div className="container">
-        <div className={flavorStyles.mobileSelectors}>{selectors}</div>
+        <div className={flavorStyles.mobileSelectors}>{selectors(true)}</div>
         <div className="featured-product__grid">
           {/* Gallery */}
           <div className="featured-product__image">
@@ -150,14 +152,21 @@ export default function FeaturedProduct() {
 
           {/* Info */}
           <div className="featured-product__info">
-            <div className={flavorStyles.desktopSelectors}>{selectors}</div>
+            <div className={flavorStyles.desktopSelectors}>{selectors(false)}</div>
             {strawberry ? <>
               <p className="featured-product__eyebrow">Daily Hydration</p>
               <h2 className="featured-product__title">Strawberry Lemonade<br />Electrolyte Mix</h2>
               <p className="featured-product__subtitle">Strawberry meets classic lemonade in a zero-sugar electrolyte mix. 16 sticks per pouch.</p>
-              <div className={flavorStyles.status} role="status">
-                <strong>Out of stock</strong>
-                <p>Strawberry Lemonade isn’t available to order online right now.</p>
+              <div className={flavorStyles.status}>
+                <strong role="status">Out of stock</strong>
+                <p>You made Strawberry Lemonade a fan favorite. We’re already working on new flavors, and Grapefruit Zest is here now.</p>
+                <button type="button" className={flavorStyles.flavorLink} onClick={() => {
+                  setFlavor("grapefruit");
+                  requestAnimationFrame(() => {
+                    const mobileButton = mobileGrapefruitButton.current;
+                    (mobileButton?.offsetWidth ? mobileButton : desktopGrapefruitButton.current)?.focus();
+                  });
+                }}>Try Grapefruit Zest</button>
               </div>
             </> : <>
             <p className="featured-product__eyebrow">New flavor</p>

@@ -36,9 +36,9 @@ export default function StrawberryLemonadePage() {
             <p className="featured-product__subtitle">Strawberry meets classic lemonade in a zero-sugar electrolyte mix. 16 sticks per pouch.</p>
             <div className={styles.status}>
               <strong>Out of stock</strong>
-              <p>Strawberry Lemonade isn’t available to order online right now.</p>
+              <p>You made Strawberry Lemonade a fan favorite. We’re already working on new flavors, and Grapefruit Zest is here now.</p>
+              <Link className={styles.flavorLink} href="/products/grapefruit">Try Grapefruit Zest</Link>
             </div>
-            <Link className={styles.flavorLink} href="/products/grapefruit">Explore Grapefruit</Link>
             <p className={styles.support}>Questions about an existing order or subscription? <a href="mailto:support@atlas-hydration.com">Contact Atlas Support</a>.</p>
           </div>
         </div>
