@@ -13,7 +13,7 @@ import { isBlackFridayProduct } from "@/app/data/blackFriday";
 import { trackMeta } from "@/app/lib/metaPixel";
 import { STARTER_OFFER } from "@/app/data/starterOffer";
 import { PRODUCTS } from "@/app/data/products";
-import { BOTTLE_RETAIL, BOTTLE_HALF_PRICE as BOTTLE_HALF_PRICE_CALC, multiPouchDiscount } from "@/app/data/pricing";
+import { BOTTLE_RETAIL, BOTTLE_HALF_DISCOUNT, BOTTLE_HALF_PRICE as BOTTLE_HALF_PRICE_CALC, multiPouchDiscount } from "@/app/data/pricing";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -81,13 +81,12 @@ function loadCart(): CartItem[] {
 }
 
 // ---------------------------------------------------------------------------
-// Four one-time pouches still qualify for the existing free-bottle offer.
-// The old two-pouch/half-off rule was retired on 2026-10-15.
+// Shopify: 2 one-time pouches unlock a half-price bottle; 3 unlock a free bottle.
 export const BOTTLE_DISCOUNT_LIVE = true;
 
 const QUALIFYING_POUCH_SLUGS = ["strawberry-lemonade", "grapefruit"];
 export const BOTTLE_HALF_OFF_THRESHOLD = 2;
-export const BOTTLE_FREE_THRESHOLD = 4;
+export const BOTTLE_FREE_THRESHOLD = 3;
 export const BOTTLE_FULL_PRICE = BOTTLE_RETAIL;
 export const BOTTLE_HALF_PRICE = BOTTLE_HALF_PRICE_CALC;
 
@@ -104,7 +103,7 @@ function computeBottlePromo(items: CartItem[]) {
 
   const tier: BottleTier =
     qualifyingQty >= BOTTLE_FREE_THRESHOLD ? "free"
-    : "none";
+    : qualifyingQty >= BOTTLE_HALF_OFF_THRESHOLD ? "half" : "none";
 
   const remainingToNextTier =
     tier === "free" ? 0
@@ -115,7 +114,7 @@ function computeBottlePromo(items: CartItem[]) {
 
 // ---------------------------------------------------------------------------
 // Expected automatic discounts mirror Shopify. The starter offer cannot combine
-// with any other discount. Existing ATLAS2PACK and four-pouch bottle discounts
+// with any other discount. Existing ATLAS2PACK and two bottle discounts
 // remain available; Shopify selects the largest eligible saving. Subscription
 // selling-plan prices are independent and do not qualify for one-time discounts.
 function computeCartPricing(items: CartItem[]) {
@@ -131,6 +130,7 @@ function computeCartPricing(items: CartItem[]) {
   const bottleOffer =
     !BOTTLE_DISCOUNT_LIVE || !bottleInCart ? 0
     : tier === "free" ? BOTTLE_FULL_PRICE
+    : tier === "half" ? BOTTLE_HALF_DISCOUNT
     : 0;
 
   // One discount wins, never both.

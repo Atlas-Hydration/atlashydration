@@ -18,14 +18,16 @@
 .tryCopy span { font-size: .82rem; color: #615a52; }
 .tryPrice { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 1.28rem; letter-spacing: -.045em; }
 .tryBody { padding: 0 14px 14px; }
-.presetGrid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px; }
+.presetGrid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
 .presetGrid button {
-  display: grid; place-content: center; justify-items: center; gap: 3px; min-width: 0;
-  padding: 6px 1px; min-height: 49px; border: 1px solid #e2d9cf; border-radius: 11px;
+  display: grid; place-content: center; justify-items: center; gap: 4px; min-width: 0;
+  padding: 8px 3px; min-height: 59px; border: 1px solid #e2d9cf; border-radius: 11px;
   background: #fff; color: #362d27; font: inherit; line-height: 1; cursor: pointer;
 }
 .presetGrid strong { font-size: .98rem; font-weight: 680; font-variant-numeric: tabular-nums; }
-.presetGrid span { font-size: .69rem; }
+.presetLabel { font-size: .77rem; white-space: nowrap; }
+.presetPerk { color: #345a41; font-size: .68rem; font-weight: 650; }
+.presetGrid button[aria-pressed="true"] .presetPerk { color: #e2f1e6; }
 .presetGrid button:hover { border-color: #69836f; }
 .presetGrid button[aria-pressed="true"] { color: #fff; background: #2c503b; border-color: #2c503b; }
 .tryCard button:focus-visible, .addButton:focus-visible { outline: 2px solid #315b42; outline-offset: 2px; }
@@ -57,6 +59,7 @@
   .tryHeader { padding-inline: 11px; }
   .tryBody { padding-inline: 10px; }
   .presetGrid { gap: 4px; }
-  .presetGrid span { font-size: .64rem; }
+  .presetLabel { font-size: .72rem; }
+  .presetPerk { font-size: .64rem; }
 }
 @media (prefers-reduced-motion: reduce) { .addButton { transition: none; } }

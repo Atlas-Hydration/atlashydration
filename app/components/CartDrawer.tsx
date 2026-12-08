@@ -1,7 +1,7 @@
 "use client";
 
 import { useCart, computeBottlePromo, computeCartPricing, BOTTLE_DISCOUNT_LIVE, BOTTLE_HALF_PRICE, BOTTLE_FULL_PRICE } from "@/app/context/CartContext";
-import { MULTI_POUCH_DISCOUNT_PER_POUCH } from "@/app/data/pricing";
+import { BOTTLE_HALF_DISCOUNT, multiPouchDiscount, MULTI_POUCH_DISCOUNT_PER_POUCH } from "@/app/data/pricing";
 import { STARTER_OFFER } from "@/app/data/starterOffer";
 import { PRODUCTS } from "@/app/data/products";
 import CartRewardsBar from "@/app/components/CartRewardsBar";
@@ -30,6 +30,11 @@ export default function CartDrawer() {
   const hasSubscription = items.some((i) => i.subscriptionFrequency);
   const totalDiscountAmount = twoPackDiscountAmount + bottleDiscountAmount;
   const hasStarter = items.some(i => i.slug === "atlas-starter-kit");
+  const showBottleOffer = !hasStarter && BOTTLE_DISCOUNT_LIVE && tier !== "none" && !bottleInCart &&
+    (tier === "free" ? BOTTLE_FULL_PRICE : BOTTLE_HALF_DISCOUNT) >= multiPouchDiscount(qualifyingQty);
+  const withBottle = showBottleOffer ? computeCartPricing([
+    ...items, { slug: "bottle", title: bottle.name, price: bottle.price, quantity: 1, image: null },
+  ]).total : null;
 
   return (
     <div
@@ -154,7 +159,7 @@ export default function CartDrawer() {
               {/* Standard shipping threshold mirrors the Shopify rate. */}
               <CartRewardsBar subtotal={estimatedTotal} qualifyingQty={qualifyingQty} tier={tier} hasSubscription={hasSubscription} />
 
-              {!hasStarter && BOTTLE_DISCOUNT_LIVE && tier !== "none" && !bottleInCart && (
+              {showBottleOffer && withBottle !== null && (
                 <div className="cart-promo cart-promo--unlocked">
                   <div className="cart-promo__bottle-card">
                     {bottle.images[0] && (
@@ -169,6 +174,7 @@ export default function CartDrawer() {
                         <span className="cart-promo__bottle-price-original">${BOTTLE_FULL_PRICE.toFixed(2)}</span>{" "}
                         {tier === "free" ? "FREE" : `$${BOTTLE_HALF_PRICE.toFixed(2)}`}
                       </span>
+                      <small>Cart with bottle: ${withBottle.toFixed(2)}. Offers don’t stack.</small>
                     </div>
                     <button
                       type="button"

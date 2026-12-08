@@ -20,8 +20,8 @@
  *
  * Starter kit: component value $83.97 less the non-combinable $33.97
  * automatic kit discount = $50. General standard U.S. rate is free at $50+.
- * The previous two-pouch/half-off-bottle offer is retired. The four-pouch/free
- * bottle offer remains; Shopify selects the best eligible automatic discount.
+ * Two pouches unlock a half-price bottle; three unlock a free bottle.
+ * Pouch and bottle discounts do not stack; Shopify chooses the best discount.
  * See docs/STARTER-OFFER-2026-10.md for live IDs and rollback information.
  */
 

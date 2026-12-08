@@ -24,7 +24,7 @@ assert.equal(computeCartPricing([kit(2)]).total,100);
 assert.equal(computeCartPricing([kit(1),item('strawberry-lemonade',31.99,2)]).total,113.98); // no stacked ATLAS2PACK
 assert.equal(computeCartPricing([kit(1),item('bottle',19.99,1)]).total,69.99);
 assert.equal(computeCartPricing([item('strawberry-lemonade',31.99,2)]).total,58.98);
-assert.equal(computeBottlePromo([item('strawberry-lemonade',31.99,2)]).tier,'none');
+assert.equal(computeBottlePromo([item('strawberry-lemonade',31.99,2)]).tier,'half');
 assert.equal(computeCartPricing([item('strawberry-lemonade',31.99,4),item('bottle',19.99,1)]).total,127.96);
 assert.equal(computeCartPricing([item('strawberry-lemonade',25.59,1,2)]).total,25.59);
 assert.equal(computeCartPricing([kit(1),item('strawberry-lemonade',31.99,20)]).total,673.77); // best eligible discount wins
@@ -33,4 +33,16 @@ assert.equal(83.97-computeCartPricing([kit(1)]).starterUnitDiscount,50);
 assert.equal(computeCartPricing([kit(2)]).displaySubtotal,100);
 assert.equal(computeCartPricing([kit(1),item('strawberry-lemonade',31.99,2)]).displaySubtotal,113.98);
 assert.equal(computeCartPricing([kit(1),item('strawberry-lemonade',31.99,20)]).starterUnitDiscount,0);
-console.log('14 starter/legacy/subscription and displayed-price cases passed');
+const gf=(n, sub)=>item('grapefruit',sub?25.59:31.99,n,sub);
+const bottle=item('bottle',19.99,1);
+assert.equal(computeBottlePromo([gf(1)]).tier,'none');
+assert.equal(computeBottlePromo([gf(3)]).tier,'free');
+assert.equal(computeBottlePromo([gf(3,4)]).tier,'none');
+assert.equal(computeCartPricing([gf(2),bottle]).total,73.98);
+assert.equal(computeCartPricing([gf(2),bottle]).bottleDiscount,9.99);
+assert.equal(computeCartPricing([gf(3),bottle]).total,95.97);
+assert.equal(computeCartPricing([gf(3),bottle]).bottleDiscount,19.99);
+assert.equal(computeCartPricing([gf(3)]).total,88.47);
+assert.equal(computeCartPricing([gf(3,4),bottle]).bottleDiscount,0);
+assert.equal(computeCartPricing([gf(8),bottle]).bottleDiscount,0);
+console.log('Starter, subscription and bottle-tier price cases passed');

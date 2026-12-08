@@ -89,7 +89,7 @@ export default function PurchaseOptions({
             onPick={(count) => {
               onPurchaseTypeChange("onetime");
               onQtyChange(count);
-              onCustomQtyOpenChange(count >= 5);
+              onCustomQtyOpenChange(false);
               onAddBottleChange(false);
             }} />
         ) : <button
