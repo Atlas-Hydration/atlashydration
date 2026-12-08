@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "./SubscriptionOffer.module.css";
+import GrapefruitOneTime from "./GrapefruitOneTime";
 import StarterOffer from "./StarterOffer";
 import { STARTER_OFFER_LIVE } from "@/app/data/starterOffer";
 import { useCallback } from "react";
@@ -49,6 +50,7 @@ export default function PurchaseOptions({
   onAddBottleChange,
 }: PurchaseOptionsProps) {
   const product = PRODUCTS[slug];
+  const grapefruit = slug === "grapefruit";
   const isSubscribing = purchaseType === "subscribe";
 
   const singlePrice = product.price;
@@ -82,7 +84,15 @@ export default function PurchaseOptions({
     <div className="po">
       <div className="po__list" role="group" aria-label="Choose how to buy">
         {STARTER_OFFER_LIVE && slug === "strawberry-lemonade" && <StarterOffer selected={purchaseType === "starter"} onSelect={() => { onPurchaseTypeChange("starter"); onQtyChange(1); onCustomQtyOpenChange(false); }} />}
-        <button
+        {grapefruit ? (
+          <GrapefruitOneTime active={purchaseType === "onetime"} qty={qty}
+            onPick={(count) => {
+              onPurchaseTypeChange("onetime");
+              onQtyChange(count);
+              onCustomQtyOpenChange(count >= 5);
+              onAddBottleChange(false);
+            }} />
+        ) : <button
           type="button"
           aria-pressed={tryActive}
           className={`po-option${tryActive ? " po-option--active" : ""}`}
@@ -98,7 +108,7 @@ export default function PurchaseOptions({
             </span>
           </span>
           <span className="po-option__price">{money(singlePrice)}</span>
-        </button>
+        </button>}
 
         <div className={`${styles.card} ${isSubscribing ? styles.selected : ""}`}>
           <button type="button" aria-pressed={isSubscribing} className={styles.choice} onClick={chooseSubscribe}>
@@ -126,7 +136,7 @@ export default function PurchaseOptions({
         </div>
       </div>
 
-      {purchaseType === "starter" || isSubscribing ? null : (
+      {purchaseType === "starter" || isSubscribing || grapefruit ? null : (
         <div className="po__detail">
           <div className="purchase-option__perks">
             <div className="purchase-option__perk">
@@ -137,13 +147,13 @@ export default function PurchaseOptions({
         </div>
       )}
 
-      {purchaseType === "onetime" && multiDiscount > 0 && (
+      {!grapefruit && purchaseType === "onetime" && multiDiscount > 0 && (
         <p className={`qty-select__hint ${styles.multiSave}`}>
           Save {money(multiDiscount)}. {money(MULTI_POUCH_DISCOUNT_PER_POUCH)} off each pouch when you buy 2 or more.
         </p>
       )}
 
-      {purchaseType === "starter" ? null : customQtyOpen ? (
+      {purchaseType === "starter" || (grapefruit && !isSubscribing) ? null : customQtyOpen ? (
         <div className="qty-stepper">
           <div className="qty-stepper__control">
             <button type="button" aria-label="Decrease quantity" onClick={() => onQtyChange(Math.max(1, qty - 1))}>−</button>
@@ -154,11 +164,11 @@ export default function PurchaseOptions({
         </div>
       ) : (
         <button type="button" className="qty-select__custom-toggle" onClick={() => onCustomQtyOpenChange(true)}>
-          Need a different amount?
+          {grapefruit ? "Change subscription quantity" : "Need a different amount?"}
         </button>
       )}
 
-      {BOTTLE_DISCOUNT_LIVE && purchaseType === "onetime" && qty >= 4 && (
+      {!grapefruit && BOTTLE_DISCOUNT_LIVE && purchaseType === "onetime" && qty >= 4 && (
         <p className="qty-select__hint">Your Atlas Bottle ships free at this quantity.</p>
       )}
     </div>

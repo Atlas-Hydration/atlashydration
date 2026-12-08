@@ -59,7 +59,6 @@ export default function CloseoutHighlight() {
           </p>
           <button type="button" className={styles.buy} onClick={checkout} disabled={opening}>
             <span>{opening ? "Opening secure checkout…" : "Shop the Cyber Monday Sale"}</span>
-            {!opening && <span aria-hidden="true">→</span>}
           </button>
           {error && <p role="alert" className={styles.error}>{error}</p>}
           <p className={styles.terms}>Tax, if applicable, at checkout.</p>

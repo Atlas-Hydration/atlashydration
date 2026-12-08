@@ -181,7 +181,7 @@ export default function BottleProductPage() {
             <div className="bottle-page__cross-sell-copy">
               <h2>The Complete Hydration System</h2>
               <p>Mix Atlas Grapefruit Zest with cold water for a clean, refreshing twist on daily hydration.</p>
-              <Link href="/products/strawberry-lemonade" className="bottle-page__cross-sell-link">Or shop electrolytes on their own →</Link>
+              <Link href="/products/strawberry-lemonade" className="bottle-page__cross-sell-link">Or shop electrolytes on their own</Link>
             </div>
             
           </div>

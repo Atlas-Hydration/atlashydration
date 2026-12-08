@@ -1,14 +1,9 @@
 .card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  align-items: center;
-  gap: clamp(12px, 2vw, 20px);
   margin-top: 20px;
-  padding: 12px;
   overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid #e9e1d8;
-  background: #fbf8f4;
+  border-radius: 20px;
+  border: 1px solid #e9e0d7;
+  background: #fcfaf7;
   scroll-margin-top: 6rem;
 }
 .photo {
@@ -16,62 +11,47 @@
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
-  border-radius: 11px;
   background-color: #eee3d6;
 }
-.body { min-width: 0; padding: 4px 2px 4px 0; }
-.body h3 {
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 17px;
+  padding: clamp(16px, 3vw, 24px);
+}
+.kicker {
   margin: 0 0 6px;
-  color: #25211e;
-  font-size: clamp(1.22rem, 2vw, 1.45rem);
-  letter-spacing: -.035em;
-  line-height: 1.16;
+  color: #5f6556;
+  font-size: .7rem;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
-.body p { margin: 0; color: #594f47; font-size: .95rem; line-height: 1.45; }
-.body .kicker {
-  margin-bottom: 6px;
-  color: #325c43;
-  font-size: .86rem;
-  font-weight: 720;
+.body h3 {
+  margin: 0;
+  color: #26251f;
+  font-size: clamp(1.27rem, 2.4vw, 1.62rem);
+  letter-spacing: -.045em;
+  line-height: 1.07;
+  text-wrap: balance;
 }
-.value {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px 12px;
-  margin: 12px 0 13px;
-}
+.description { margin: 7px 0 0; color: #5b524a; font-size: .87rem; line-height: 1.4; }
+.value { display: grid; justify-items: end; gap: 6px; }
 .prices { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
-.prices strong { color: #232522; font-size: 1.65rem; font-weight: 750; letter-spacing: -.05em; line-height: 1; }
-.prices s { color: #655b53; font-size: .92rem; }
+.prices strong { color: #233b2e; font-size: 1.55rem; font-weight: 740; letter-spacing: -.045em; line-height: 1; }
+.prices s { color: #6a6158; font-size: .85rem; }
 .savings {
-  display: inline-flex;
   background: #e0ece3;
   color: #214d36;
-  border-radius: 50px;
-  padding: 4px 9px;
-  font-size: .88rem;
-  font-weight: 740;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: .78rem;
+  font-weight: 680;
   white-space: nowrap;
 }
-.cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 48px;
-  padding: 10px 14px;
-  color: #fff;
-  background: #23392d;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: .95rem;
-  line-height: 1.3;
+@container (max-width: 350px) {
+  .body { grid-template-columns: 1fr; gap: 11px; }
+  .value { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 10px; }
 }
-.cta:hover { background: #192a21; }
-.cta:focus-visible { outline: 2px solid #245b3e; outline-offset: 3px; }
-@media (max-width: 620px) {
-  .card { grid-template-columns: 1fr; gap: 12px; }
-  .body { padding: 0 3px 3px; }
-}
+.card { container-type: inline-size; }

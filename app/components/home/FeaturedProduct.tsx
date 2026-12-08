@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import { usePurchaseSelection } from "@/app/context/PurchaseSelectionContext";
 import PurchaseOptions from "@/app/components/PurchaseOptions";
+import buyStyles from "@/app/components/GrapefruitPurchase.module.css";
 import GrapefruitStarterPack from "./GrapefruitStarterPack";
 import { resizeShopify, shopifySrcSet } from "@/app/lib/images";
 
@@ -21,7 +22,7 @@ export default function FeaturedProduct() {
   const {
     purchaseType, setPurchaseType, addSelectionToCart,
     frequency, setFrequency,
-    qty, setQty,
+    qty, setQty, total,
     customQtyOpen, setCustomQtyOpen,
     addBottle, setAddBottle,
   } = usePurchaseSelection();
@@ -156,11 +157,13 @@ export default function FeaturedProduct() {
             />
 
             <div style={{ marginTop: 16 }}>
-              <button className="btn btn--primary btn--lg" onClick={() => void addSelectionToCart()}>{purchaseType === "subscribe" ? "Add subscription to cart" : "Add to cart"}</button>
+              <button type="button" className={buyStyles.addButton} onClick={() => void addSelectionToCart()}>
+                <span>{purchaseType === "subscribe" ? "Add subscription to cart" : "Add to cart"}</span>
+                <strong>${total.toFixed(2)}</strong>
+              </button>
             </div>
             <ul className="trust-row" aria-label="Purchase information">
               <li>16 sticks per pouch</li>
-              <li><a href="/images/products/grapefruit/atlas-grapefruit-printed-facts.jpg">Current Supplement Facts</a></li>
             </ul>
             <GrapefruitStarterPack />
           </div>

@@ -153,7 +153,7 @@ export default function ScienceSection() {
                   <div className="science__accordion-header">
                     <div className="science__accordion-dose">{group.dose}</div>
                     <span className="science__accordion-title">{group.title}</span>
-                    <span className={styles.expand} aria-hidden="true">↗</span>
+                    <span className={styles.expand} aria-hidden="true">+</span>
                   </div>
                 </button>
               ))}

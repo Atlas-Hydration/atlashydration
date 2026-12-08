@@ -179,7 +179,7 @@ export default function ProductPage({ config }: { config: ProductPageConfig }) {
                 <span className="product-hero__actives-chip">Zero Sugar</span>
                 <span className="product-hero__actives-chip">25 Calories</span>
                 <span className="product-hero__actives-chip">B Vitamins + C</span>
-                <a href="#supplement-facts" className="product-hero__actives-link">Full breakdown →</a>
+                <a href="#supplement-facts" className="product-hero__actives-link">Full breakdown</a>
               </div>
 
               <div className="flavor-selector--circles">
