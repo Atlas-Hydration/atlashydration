@@ -16,7 +16,7 @@ function load(file) {
   },mod,mod.exports);
   return mod.exports;
 }
-const {computeCartPricing,computeBottlePromo}=load(path.resolve('app/context/CartContext.tsx'));
+const {computeCartPricing,computeBottlePromo,isAvailableCartSelection}=load(path.resolve('app/context/CartContext.tsx'));
 const item=(slug,price,quantity,subscriptionFrequency)=>({slug,title:slug,price,quantity,image:null,subscriptionFrequency});
 const kit=(n)=>item('atlas-starter-kit',83.97,n);
 assert.equal(computeCartPricing([kit(1)]).total,50);
@@ -46,3 +46,17 @@ assert.equal(computeCartPricing([gf(3)]).total,88.47);
 assert.equal(computeCartPricing([gf(3,4),bottle]).bottleDiscount,0);
 assert.equal(computeCartPricing([gf(8),bottle]).bottleDiscount,0);
 console.log('Starter, subscription and bottle-tier price cases passed');
+
+const { GRAPEFRUIT_STARTER, PRODUCTS } = load(path.resolve('app/data/products.ts'));
+const newKit = item(GRAPEFRUIT_STARTER.slug, GRAPEFRUIT_STARTER.price, 1);
+assert.equal(PRODUCTS[newKit.slug].variantId, 'gid://shopify/ProductVariant/68396247285834');
+assert.equal(computeCartPricing([newKit]).total, 59.99);
+assert.equal(computeCartPricing([newKit, gf(1)]).total, 91.98);
+assert.equal(computeCartPricing([newKit, gf(1, 4)]).total, 85.58);
+assert.equal(computeBottlePromo([newKit]).tier, 'none');
+assert.equal(isAvailableCartSelection(newKit.slug), true);
+assert.equal(isAvailableCartSelection(newKit.slug, 4), false);
+assert.equal(isAvailableCartSelection('strawberry-lemonade'), false);
+assert.equal(isAvailableCartSelection('atlas-starter-kit'), false);
+assert.equal(isAvailableCartSelection('grapefruit', 4), true);
+assert.equal(isAvailableCartSelection('grapefruit', 3), false);

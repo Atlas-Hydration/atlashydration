@@ -1,11 +1,16 @@
+"use client";
+
+import { useCart } from "@/app/context/CartContext";
+import { GRAPEFRUIT_STARTER as offer } from "@/app/data/products";
 import styles from "./GrapefruitStarterPack.module.css";
 
 export default function GrapefruitStarterPack() {
+  const { addToCart } = useCart();
   return (
     <section className={styles.card} id="hydration-starter-pack" aria-labelledby="hydration-starter-pack-title">
       <img
         className={styles.photo}
-        src="/images/products/grapefruit/atlas-grapefruit-starter-pack.webp"
+        src={offer.image}
         alt="Two Atlas Grapefruit Zest pouches and one Atlas Performance Water Bottle"
         width={1536}
         height={1024}
@@ -20,11 +25,15 @@ export default function GrapefruitStarterPack() {
         </div>
         <div className={styles.value} aria-label="Starter Pack pricing">
           <div className={styles.prices}>
-            <strong aria-label="Bundle price 59 dollars and 99 cents">$59.99</strong>
-            <s aria-label="Regular individual prices total 83 dollars and 97 cents">$83.97</s>
+            <strong>${offer.price.toFixed(2)}</strong>
+            <s aria-label={`Price when purchased separately: $${offer.separateValue.toFixed(2)}`}>${offer.separateValue.toFixed(2)}</s>
           </div>
-          <span className={styles.savings}>Save $23.98</span>
+          <span className={styles.savings}>Save ${offer.savings.toFixed(2)}</span>
+          <span className={styles.shipping}>Free shipping</span>
         </div>
+        <button className={styles.cta} type="button" onClick={() => addToCart(offer.slug)}>
+          Add Starter Pack to cart
+        </button>
       </div>
     </section>
   );

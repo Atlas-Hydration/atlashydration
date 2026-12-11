@@ -14,7 +14,9 @@
 .tryCard[data-active="true"] :global(.po-option__radio) {
   border-color: #486c53; background: #486c53; box-shadow: inset 0 0 0 3px #fafbf8;
 }
-.tryCopy { min-width: 0; }
+.tryCopy { display: grid; gap: 4px; min-width: 0; }
+.perStick { color: #5c635a; font-size: .76rem; line-height: 1.3; }
+.formulaProof { margin: 0 0 13px; color: #36523c; font-size: .85rem; font-weight: 630; line-height: 1.4; }
 .tryCopy strong { font-size: 1.03rem; font-weight: 665; letter-spacing: -.024em; line-height: 1.16; }
 .tryPrice { margin-left: auto; font-variant-numeric: tabular-nums; font-size: 1.14rem; letter-spacing: -.035em; }
 .tryBody { padding: 0 13px 11px; }

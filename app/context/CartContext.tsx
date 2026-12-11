@@ -9,10 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { buildOneTimeCheckoutUrl } from "@/app/lib/checkoutAttribution";
-import { isBlackFridayProduct } from "@/app/data/blackFriday";
 import { trackMeta } from "@/app/lib/metaPixel";
-import { STARTER_OFFER } from "@/app/data/starterOffer";
-import { PRODUCTS } from "@/app/data/products";
+import { GRAPEFRUIT_STARTER, PRODUCTS } from "@/app/data/products";
 import { BOTTLE_RETAIL, BOTTLE_HALF_DISCOUNT, BOTTLE_HALF_PRICE as BOTTLE_HALF_PRICE_CALC, multiPouchDiscount } from "@/app/data/pricing";
 
 // ---------------------------------------------------------------------------
@@ -58,6 +56,11 @@ const SELLING_PLANS: Record<number, string> = {
 // ---------------------------------------------------------------------------
 // Context
 // ---------------------------------------------------------------------------
+
+export function isAvailableCartSelection(slug: string, frequency?: number) {
+  if (slug === "grapefruit") return !frequency || !!SELLING_PLANS[frequency];
+  return !frequency && (slug === "bottle" || slug === GRAPEFRUIT_STARTER.slug);
+}
 
 const CartContext = createContext<CartContextValue | null>(null);
 
@@ -158,8 +161,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // Load cart from localStorage on mount
   useEffect(() => {
-    const stored = loadCart().filter(item => (item.slug === "bottle" || (item.slug === "grapefruit" && (!item.subscriptionFrequency || !!SELLING_PLANS[item.subscriptionFrequency]))));
-    const current = stored.filter(item => !isBlackFridayProduct(item.slug) && item.slug !== "atlas-starter-kit");
+    const stored = loadCart();
+    const current = stored.filter(item => isAvailableCartSelection(item.slug, item.subscriptionFrequency));
     if (current.length !== stored.length) saveCart(current);
     setItems(current);
   }, []);
@@ -171,9 +174,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // -----------------------------------------------------------------------
   const addToCart = useCallback(
     (productSlug: string, qty = 1, subscriptionFrequency?: number) => {
-      if (isBlackFridayProduct(productSlug) || productSlug === "atlas-starter-kit") return;
-      if (productSlug !== "bottle" && productSlug !== "grapefruit") return;
-      if (productSlug === "grapefruit" && subscriptionFrequency && !SELLING_PLANS[subscriptionFrequency]) return;
+      if (!isAvailableCartSelection(productSlug, subscriptionFrequency)) return;
       const product = PRODUCTS[productSlug];
       if (!product) return;
       if (product.oneTimeOnly) subscriptionFrequency = undefined;
@@ -263,7 +264,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // -----------------------------------------------------------------------
   const checkout = useCallback(() => {
     if (process.env.NEXT_PUBLIC_ATLAS_REVIEW === "1") return;
-    if (items.length === 0 || items.some(item => item.slug !== "bottle" && (item.slug !== "grapefruit" || (!!item.subscriptionFrequency && !SELLING_PLANS[item.subscriptionFrequency])))) return;
+    if (!items.length || items.some(item => !isAvailableCartSelection(item.slug, item.subscriptionFrequency))) return;
 
     // GA4 tracking
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

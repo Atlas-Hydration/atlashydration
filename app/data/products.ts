@@ -22,7 +22,29 @@ export interface Product {
   care?: string;
 }
 
+export const GRAPEFRUIT_STARTER = {
+  slug: "hydration-starter-pack",
+  name: "Hydration Starter Pack",
+  variantId: "gid://shopify/ProductVariant/68396247285834",
+  price: 59.99,
+  separateValue: 83.97,
+  savings: 23.98,
+  image: "/images/products/grapefruit/atlas-grapefruit-starter-pack.webp",
+} as const;
+
 export const PRODUCTS: Record<string, Product> = {
+  [GRAPEFRUIT_STARTER.slug]: {
+    ...GRAPEFRUIT_STARTER,
+    subscribePrice: GRAPEFRUIT_STARTER.price,
+    perStick: 1.87,
+    subscribePerStick: 1.87,
+    oneTimeOnly: true,
+    color: "#d88266",
+    colorRgb: "216, 130, 102",
+    images: [GRAPEFRUIT_STARTER.image],
+    description: "Two Grapefruit Zest pouches (32 sticks) and one 26 oz Atlas Performance Water Bottle.",
+    tags: ["32 sticks", "Atlas bottle", "One-time purchase"],
+  },
   "atlas-starter-kit": {
     name: "Atlas Starter Kit",
     slug: "atlas-starter-kit",

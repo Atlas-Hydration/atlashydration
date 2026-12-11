@@ -1,6 +1,6 @@
 import { BOTTLE_DISCOUNT_LIVE, BOTTLE_FREE_THRESHOLD, BOTTLE_HALF_OFF_THRESHOLD } from "@/app/context/CartContext";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_RATE } from "@/app/data/formula";
-import { BOTTLE_HALF_DISCOUNT, BOTTLE_RETAIL, MULTI_POUCH_MIN_QTY, multiPouchDiscount, oneTimePouchTotal } from "@/app/data/pricing";
+import { BOTTLE_HALF_DISCOUNT, BOTTLE_RETAIL, MULTI_POUCH_MIN_QTY, STICKS_PER_POUCH, multiPouchDiscount, oneTimePouchTotal } from "@/app/data/pricing";
 import styles from "./GrapefruitPurchase.module.css";
 
 const presetPouches = [1, 2, 3];
@@ -27,7 +27,7 @@ export default function GrapefruitOneTime({ active, qty, onPick }: {
         <span className="po-option__radio" aria-hidden="true" />
         <span className={styles.tryCopy}>
           <strong>One-time purchase</strong>
-
+          <small className={styles.perStick}>{money(total / (selected * STICKS_PER_POUCH))} per stick</small>
         </span>
         <strong className={styles.tryPrice}>{money(total)}</strong>
       </button>

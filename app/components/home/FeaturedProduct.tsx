@@ -172,6 +172,7 @@ export default function FeaturedProduct() {
             <p className="featured-product__eyebrow">New flavor</p>
             <h2 className="featured-product__title">Grapefruit<br />Electrolyte Mix</h2>
             <p className="featured-product__subtitle">A clean, refreshing twist on daily hydration. 16 sticks per pouch.</p>
+            <p className={buyStyles.formulaProof}>1,300 mg electrolytes <span aria-hidden="true">·</span> Zero sugar <span aria-hidden="true">·</span> 5 vitamins</p>
             <PurchaseOptions
               slug="grapefruit"
               purchaseType={purchaseType}

@@ -55,3 +55,24 @@
   .value { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 10px; }
 }
 .card { container-type: inline-size; }
+
+.cta {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 19px;
+  justify-self: start;
+  border: 0;
+  border-radius: 999px;
+  background: #274535;
+  color: #fff;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.cta:hover { background: #193226; }
+.cta:focus-visible { outline: 2px solid #274535; outline-offset: 3px; }
+.shipping { color: #36523c; font-size: .8rem; font-weight: 620; white-space: nowrap; }
