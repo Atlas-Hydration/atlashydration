@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import HeroSection from "@/app/components/home/HeroSection";
 import ProofStrip from "@/app/components/home/ProofStrip";
+import GrapefruitComparison from "@/app/components/home/GrapefruitComparison";
 import FeaturedProduct from "@/app/components/home/FeaturedProduct";
 import BottleSection from "@/app/components/home/BottleSection";
 import ScienceSection from "@/app/components/home/ScienceSection";
@@ -66,6 +67,7 @@ export default function Home() {
       <ProofStrip />
       <FeaturedProduct />
       <ReviewsSection />
+      <GrapefruitComparison />
       <BottleSection />
       <ScienceSection />
       <WhyAtlasSection />
