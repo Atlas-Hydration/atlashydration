@@ -3,15 +3,11 @@
 import { useState } from "react";
 import styles from "./GrapefruitComparison.module.css";
 
-const products = [
-  { name: "Atlas", flavor: "Grapefruit Zest", sodium: 600, potassium: 500, magnesium: 200, sugar: 0, vitamins: "C · B3 · B5 · B6 · B12" },
-  { name: "LMNT", flavor: "Grapefruit Salt", sodium: 1000, potassium: 200, magnesium: 60, sugar: 0, vitamins: null },
-  { name: "Promix", flavor: "Unsweetened Grapefruit", sodium: 1000, potassium: 200, magnesium: 60, sugar: 0, vitamins: "C" },
-  { name: "Liquid I.V. Original", flavor: "Lemon Lime", sodium: 560, potassium: 370, magnesium: null, sugar: 11, vitamins: "C · B3 · B5 · B6 · B12" },
-] as const;
+import { comparisonProducts, mineralSubtotal, grapefruitTotal, subtotalBasis } from "@/app/data/grapefruitComparison";
+import GrapefruitMatrix from "./GrapefruitMatrix";
 
 const metrics = {
-  total: { label: "Total electrolytes", title: "~1,600 mg total electrolytes", copy: "Per Atlas Grapefruit Zest stick. Select a mineral above to compare amounts across brands.", unit: "" },
+  total: { label: "Total electrolytes", title: `${grapefruitTotal} total electrolytes in Atlas`, copy: "Per Grapefruit Zest stick.", unit: "mg" },
   potassium: { label: "Potassium", title: "500 mg potassium", copy: "More potassium per stick than the other three mixes shown.", unit: "mg" },
   magnesium: { label: "Magnesium", title: "200 mg magnesium", copy: "Atlas lists 200 mg. LMNT and Promix each list 60 mg per stick.", unit: "mg" },
   sodium: { label: "Sodium", title: "600 mg sodium", copy: "Less sodium per stick than LMNT and Promix; more than Liquid I.V. Original Lemon Lime.", unit: "mg" },
@@ -26,12 +22,12 @@ const formatNumber = new Intl.NumberFormat("en-US");
 export default function GrapefruitComparison() {
   const [metric, selectMetric] = useState<Metric>("total");
   const { title, copy, unit } = metrics[metric];
-  const comparisonProducts = metric === "total" ? [] : products;
-  const values = comparisonProducts.map(product => metric === "total" ? null : product[metric]);
+  const values = comparisonProducts.map(product => metric === "total" ? mineralSubtotal(product) : product[metric]);
   const scale = Math.max(1, ...values.map(value => typeof value === "number" ? value : 0));
   const showBars = unit === "mg";
 
   return (
+    <>
     <section id="compare-the-formula" className={styles.section} aria-labelledby="compare-grapefruit-heading">
       <div className={styles.inner}>
         <p className={styles.eyebrow}>The Grapefruit Formula</p>
@@ -49,7 +45,8 @@ export default function GrapefruitComparison() {
             <h3>{title}</h3>
             <p>{copy}</p>
           </div>
-          {metric !== "total" && <ul className={styles.list} aria-label={metrics[metric].label + " per stick by product"}>
+          {metric === "total" && <><h4>Electrolyte subtotal by brand</h4><p>{subtotalBasis}</p></>}
+          <ul className={styles.list} aria-label={metric === "total" ? "Three-mineral electrolyte subtotals per stick" : metrics[metric].label + " per stick by product"}>
             {comparisonProducts.map((product, index) => {
               const value = values[index];
               const display = value === null ? (metric === "vitamins" ? "None listed" : "Not listed") :
@@ -62,9 +59,11 @@ export default function GrapefruitComparison() {
                 </li>
               );
             })}
-          </ul>}
+          </ul>
         </div>
       </div>
     </section>
+    <GrapefruitMatrix />
+    </>
   );
 }
