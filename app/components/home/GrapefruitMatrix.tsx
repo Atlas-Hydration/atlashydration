@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { comparisonMatrix, comparisonProducts, formatComparisonAmount, grapefruitTotal, subtotalBasis } from "@/app/data/grapefruitComparison";
+import { comparisonMatrix, comparisonProducts, formatComparisonAmount, grapefruitTotal, electrolyteBasis } from "@/app/data/grapefruitComparison";
 import styles from "./GrapefruitMatrix.module.css";
 
 export default function GrapefruitMatrix() {
@@ -26,7 +26,7 @@ export default function GrapefruitMatrix() {
               <table>
                 <caption className={styles.srOnly}>Nutrition facts per stick across four citrus electrolyte mixes</caption>
                 <thead><tr>
-                  <th scope="col"><span>Per stick</span><small>{subtotalBasis}</small></th>
+                  <th scope="col"><span>Per stick</span><small>{electrolyteBasis}</small></th>
                   {comparisonProducts.map(p=> <th key={p.name} scope="col"><strong>{p.name}</strong><small>{p.flavor}</small></th>)}
                 </tr></thead>
                 <tbody>

@@ -9,6 +9,8 @@ import buyStyles from "@/app/components/GrapefruitPurchase.module.css";
 import GrapefruitStarterPack from "./GrapefruitStarterPack";
 import { resizeShopify, shopifySrcSet } from "@/app/lib/images";
 
+import { grapefruitTotal } from "@/app/data/grapefruitComparison";
+
 const images = [
   { src: "/images/products/grapefruit/atlas-grapefruit-limestone-customer.jpg", alt: "Atlas Grapefruit pouch and stick pack on limestone" },
     { src: "/images/products/grapefruit/atlas-grapefruit-limestone-back-review.jpg", alt: "Back-of-pouch studio render" },
@@ -172,7 +174,7 @@ export default function FeaturedProduct() {
             <p className="featured-product__eyebrow">New flavor</p>
             <h2 className="featured-product__title">Grapefruit<br />Electrolyte Mix</h2>
             <p className="featured-product__subtitle">A clean, refreshing twist on daily hydration. 16 sticks per pouch.</p>
-            <p className={buyStyles.formulaProof}>~1,600 mg electrolytes <span aria-hidden="true">·</span> Zero sugar <span aria-hidden="true">·</span> 5 vitamins</p>
+            <p className={buyStyles.formulaProof}>{grapefruitTotal} electrolytes <span aria-hidden="true">·</span> Zero sugar <span aria-hidden="true">·</span> 5 vitamins</p>
             <PurchaseOptions
               slug="grapefruit"
               purchaseType={purchaseType}

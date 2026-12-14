@@ -3,7 +3,7 @@
 import { useState } from "react";
 import styles from "./GrapefruitComparison.module.css";
 
-import { comparisonProducts, mineralSubtotal, grapefruitTotal, subtotalBasis } from "@/app/data/grapefruitComparison";
+import { comparisonProducts, electrolyteAmounts, grapefruitTotal, electrolyteBasis } from "@/app/data/grapefruitComparison";
 import GrapefruitMatrix from "./GrapefruitMatrix";
 
 const metrics = {
@@ -22,9 +22,9 @@ const formatNumber = new Intl.NumberFormat("en-US");
 export default function GrapefruitComparison() {
   const [metric, selectMetric] = useState<Metric>("total");
   const { title, copy, unit } = metrics[metric];
-  const values = comparisonProducts.map(product => metric === "total" ? mineralSubtotal(product) : product[metric]);
+  const values = metric === "total" ? electrolyteAmounts : comparisonProducts.map(product => product[metric]);
   const scale = Math.max(1, ...values.map(value => typeof value === "number" ? value : 0));
-  const showBars = unit === "mg";
+  const showBars = unit === "mg" && metric !== "total";
 
   return (
     <>
@@ -45,8 +45,8 @@ export default function GrapefruitComparison() {
             <h3>{title}</h3>
             <p>{copy}</p>
           </div>
-          {metric === "total" && <><h4>Electrolyte subtotal by brand</h4><p>{subtotalBasis}</p></>}
-          <ul className={styles.list} aria-label={metric === "total" ? "Three-mineral electrolyte subtotals per stick" : metrics[metric].label + " per stick by product"}>
+          {metric === "total" && <><h4>Electrolytes per stick</h4><p>{electrolyteBasis}</p></>}
+          <ul className={styles.list} aria-label={(metric === "total" ? "Electrolytes" : metrics[metric].label) + " per stick by product"}>
             {comparisonProducts.map((product, index) => {
               const value = values[index];
               const display = value === null ? (metric === "vitamins" ? "None listed" : "Not listed") :

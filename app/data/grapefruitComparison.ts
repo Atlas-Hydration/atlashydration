@@ -1,5 +1,6 @@
-export const grapefruitTotal = "~1,600 mg";
-export const subtotalBasis = "Sodium + potassium + magnesium listed per stick.";
+export const grapefruitTotalMg = 1_600;
+export const grapefruitTotal = `${grapefruitTotalMg.toLocaleString("en-US")} mg`;
+export const electrolyteBasis = "Atlas: reported total. Other brands: sum of listed minerals.";
 
 export const comparisonProducts = [
   { name: "Atlas", flavor: "Grapefruit Zest", sodium: 600, potassium: 500, magnesium: 200, sugar: 0, vitaminC: 90, bVitamins: 4, vitamins: "C · B3 · B5 · B6 · B12" },
@@ -8,11 +9,12 @@ export const comparisonProducts = [
   { name: "Liquid I.V. Original", flavor: "Lemon Lime", sodium: 560, potassium: 370, magnesium: null, sugar: 11, vitaminC: 62, bVitamins: 4, vitamins: "C · B3 · B5 · B6 · B12" },
 ] as const;
 
-export const mineralSubtotal = (product: (typeof comparisonProducts)[number]) =>
-  product.magnesium === null ? null : product.sodium + product.potassium + product.magnesium;
+export const electrolyteAmounts = comparisonProducts.map(product =>
+  product.name === "Atlas" ? grapefruitTotalMg : product.sodium + product.potassium + (product.magnesium ?? 0),
+);
 
 export const comparisonMatrix = [
-  { name: "Electrolyte subtotal", unit: "mg", values: comparisonProducts.map(mineralSubtotal) },
+  { name: "Electrolytes", unit: "mg", values: electrolyteAmounts },
   { name: "Potassium", unit: "mg", values: comparisonProducts.map(p => p.potassium) },
   { name: "Magnesium", unit: "mg", values: comparisonProducts.map(p => p.magnesium) },
   { name: "Sodium", unit: "mg", values: comparisonProducts.map(p => p.sodium) },

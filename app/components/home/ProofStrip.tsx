@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { grapefruitTotal } from "@/app/data/grapefruitComparison";
 import styles from "./HomeDetails.module.css";
 
 const highlights = [
   { title: "Meet Grapefruit Zest", detail: "Bright citrus for your daily water." },
-  { title: "~1,600 mg electrolytes per stick", detail: "Sodium, potassium and magnesium." },
+  { title: `${grapefruitTotal} electrolytes per stick`, detail: "With sodium, potassium and magnesium." },
   { title: "Zero sugar", detail: "16 individually wrapped sticks per pouch." },
   { title: "20% off with Subscribe & Save", detail: "Free shipping on subscription orders." },
 ];
