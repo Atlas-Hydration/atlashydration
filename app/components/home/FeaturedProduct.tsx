@@ -8,6 +8,7 @@ import PurchaseOptions from "@/app/components/PurchaseOptions";
 import buyStyles from "@/app/components/GrapefruitPurchase.module.css";
 import GrapefruitStarterPack from "./GrapefruitStarterPack";
 import { resizeShopify, shopifySrcSet } from "@/app/lib/images";
+import { useHolidayOffer } from "@/app/lib/holidayOffer";
 
 import { grapefruitTotal } from "@/app/data/grapefruitComparison";
 
@@ -31,6 +32,7 @@ export default function FeaturedProduct() {
     addBottle, setAddBottle,
   } = usePurchaseSelection();
   const strawberry = flavor === "strawberry-lemonade";
+  const holidayOffer = useHolidayOffer();
   const dragStartX = useRef(0);
   const mobileGrapefruitButton = useRef<HTMLButtonElement>(null);
   const desktopGrapefruitButton = useRef<HTMLButtonElement>(null);
@@ -189,6 +191,11 @@ export default function FeaturedProduct() {
               onAddBottleChange={setAddBottle}
             />
 
+            {holidayOffer && purchaseType === "onetime" && (
+              <p style={{ margin: "12px 0 0", padding: "10px 12px", border: "1px solid #e8d7d1", borderRadius: 10, background: "#fbf6f3", color: "#773b35", fontSize: ".82rem", lineHeight: 1.45 }}>
+                <strong>15% off through Dec 31.</strong> Automatically applied at checkout on one-time Grapefruit pouches.
+              </p>
+            )}
             <div className={buyStyles.actionRow}>
               <span className={buyStyles.selectionSummary}>
                 {qty} {qty === 1 ? "pouch" : "pouches"}
