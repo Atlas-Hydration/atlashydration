@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/app/context/CartContext";
 import { useSignupPopup } from "@/app/components/SignupPopup";
+import { useHolidayOffer } from "@/app/lib/holidayOffer";
 
 
 const NAV_LINKS: { label: string; href: string }[] = [];
@@ -18,6 +19,13 @@ interface Announcement {
   /** Opens the 10% signup popup. */
   signup?: boolean;
 }
+
+const HOLIDAY_ANNOUNCEMENT: Announcement = {
+  lead: "A little holiday cheer: 15% off Grapefruit",
+  detail: "Through Dec 31 · Applied at checkout",
+  short: "15% off Grapefruit · Through Dec 31",
+  href: "/products/grapefruit",
+};
 
 const ANNOUNCEMENTS: Announcement[] = [
   {
@@ -69,6 +77,7 @@ export default function Header() {
   const { openSignup } = useSignupPopup();
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const holidayOffer = useHolidayOffer();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [headerVisible, setHeaderVisible] = useState(true);
@@ -80,12 +89,12 @@ export default function Header() {
   const announcementRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (announcementPaused) return;
+    if (announcementPaused || holidayOffer) return;
     const id = setInterval(() => {
       setAnnouncementIndex((i) => (i + 1) % ANNOUNCEMENTS.length);
     }, 5000);
     return () => clearInterval(id);
-  }, [announcementPaused]);
+  }, [announcementPaused, holidayOffer]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -148,7 +157,7 @@ export default function Header() {
         onBlur={() => setAnnouncementPaused(false)}
       >
         {(() => {
-          const current = ANNOUNCEMENTS[announcementIndex];
+          const current = holidayOffer ? HOLIDAY_ANNOUNCEMENT : ANNOUNCEMENTS[announcementIndex];
           const content = (
             <span key={announcementIndex} className="announcement-bar__text">
               <span className="announcement-bar__full">
@@ -167,7 +176,7 @@ export default function Header() {
             </Link>
           );
         })()}
-        <div className="announcement-bar__dots">
+        {!holidayOffer && <div className="announcement-bar__dots">
           {ANNOUNCEMENTS.map((a, i) => (
             <button
               key={a.lead}
@@ -177,7 +186,7 @@ export default function Header() {
               onClick={() => setAnnouncementIndex(i)}
             />
           ))}
-        </div>
+        </div>}
       </div>
 
       {/* Header */}
